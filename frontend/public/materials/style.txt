@@ -1,0 +1,101 @@
+问：CSS 的 accent-color 属性控制什么？
+答：CSS 属性 accent-color 用于为某些元素生成的用户界面控件设置强调色。
+
+问：CSS 的 appearance 属性控制什么？
+答：appearance CSS 属性用于控制 UI 控件的基于操作系统主题的原生外观。
+
+问：CSS 的 backdrop-filter 属性控制什么？
+答：backdrop-filter CSS 属性可以让你为一个元素后面区域添加图形效果（如模糊或颜色偏移）。因为它适用于元素背后的所有元素，为了看到效果，必须使元素或其背景至少部分透明。
+
+问：CSS 的 background 属性控制什么？
+答：background 是一种 CSS 简写属性，用于一次性集中定义各种背景属性，包括 color, image, origin 与 size, repeat 方式等等。
+
+问：CSS 的 background-attachment 属性控制什么？
+答：background-attachment CSS 属性决定背景图像的位置是在视口内固定，或者随着包含它的区块滚动。
+
+问：CSS 的 background-color 属性控制什么？
+答：background-color CSS 属性设置元素的背景色。
+
+问：CSS 的 background-image 属性控制什么？
+答：CSS background-image 属性用于为一个元素设置一个或者多个背景图像。
+
+问：CSS 的 background-position 属性控制什么？
+答：background-position CSS 属性为每一个背景图片设置初始位置。这个位置是相对于由 background-origin 定义的位置图层的。
+
+问：CSS 的 background-repeat 属性控制什么？
+答：background-repeat CSS 属性定义背景图像的重复方式。背景图像可以沿着水平轴，垂直轴，两个轴重复，或者根本不重复。
+
+问：CSS 的 box-decoration-break 属性控制什么？
+答：box-decoration-break 属性用来定义当元素跨多行、多列或多页时，元素的片段应如何呈现。
+
+问：CSS 的 clip-path 属性控制什么？
+答：clip-path CSS 属性使用裁剪方式创建元素的可显示区域。区域内的部分显示，区域外的隐藏。
+
+问：CSS 的 color 属性控制什么？
+答：CSS color 属性设置元素的文本以及文本装饰的前景色颜色值，并设置 currentcolor 值。currentcolor 可以用作其他属性的间接值，且为其他颜色属性（如 border-color）的默认值。
+
+问：CSS 的 color-scheme 属性控制什么？
+答：color-scheme CSS 属性允许元素指示它可以舒适地呈现哪些颜色方案。操作系统颜色方案的常见选择为“亮色”和“暗色”，或“日间模式”和“夜间模式”。当用户选择其中一种颜色方案时，操作系统会对用户界面进行调整，包括表单控件、滚动条和 CSS 系统颜色的使用值。
+
+问：CSS 的 filter 属性控制什么？
+答：CSS filter 属性将模糊或颜色偏移等图形效果应用于元素。滤镜通常用于调整图像、背景和边框的渲染。有几个函数（例如 blur() 和 contrast()）可以帮助你实现预定义的效果。
+
+问：CSS 的 image-orientation 属性控制什么？
+答：CSS 属性 image-orientation 用来修正某些图片的预设方向。
+
+问：CSS 的 image-rendering 属性控制什么？
+答：image-rendering CSS 属性设置图像缩放算法。该属性作用于元素本身、其其他属性中设置的任何图像，以及其后代元素。
+
+问：CSS 的 mask 属性控制什么？
+答：CSS 属性 mask 允许使用者通过遮罩或者裁切特定区域的图片的方式来隐藏一个元素的部分或者全部可见区域。
+
+问：CSS 的 mask-border 属性控制什么？
+答：CSS 属性 mask-border 允许你创建一个紧贴元素边框边缘的 mask。该属性为以下属性的简写：mask-border-source、mask-border-slice、mask-border-width、mask-border-outset、mask-border-repeat 和 mask-border-mode。与其他简写的属性一样，任何一个漏写的子属性，将会被设置为他们的初始值。
+
+问：CSS 的 mask-border-mode 属性控制什么？
+答：CSS mask-border-mode 属性指定使用的混合模式遮罩边界。
+
+问：CSS 的 mask-border-repeat 属性控制什么？
+答：mask-border-repeat CSS 属性设置如何调整源图像的边缘区域以适应元素遮罩边框的尺寸。
+
+问：CSS 的 mask-border-slice 属性控制什么？
+答：mask-border-slice CSS 属性将 mask-border-source 设置的图像划分为多个区域。这些区域用于构成元素的遮罩边框部分。
+
+问：CSS 的 mask-composite 属性控制什么？
+答：CSS 属性 mask-composite 表示对当前遮罩层及其下方遮罩层执行的合成操作。
+
+问：CSS 的 mask-image 属性控制什么？
+答：mask-image CSS 属性设置了用作元素蒙版层的图像。默认情况下，这意味着蒙版图像的 alpha 通道将与元素的 alpha 通道相乘。可以使用 mask-mode 属性对此进行控制。
+
+问：CSS 的 mask-mode 属性控制什么？
+答：mask-modeCSS属性指示由mask-image 指向的遮罩被视为亮度或阿尔法遮罩。
+
+问：CSS 的 mask-repeat 属性控制什么？
+答：CSS 的 mask-repeat 属性定义了遮罩图片是否重复显示多个副本，以及如何重复。一个遮罩图片可以水平重复、垂直重复或双向重复，也可以不重复。
+
+问：CSS 的 mix-blend-mode 属性控制什么？
+答：mix-blend-mode CSS 属性描述了元素的内容应该与元素的直系父元素的内容和元素的背景如何混合。
+
+问：CSS 的 object-fit 属性控制什么？
+答：object-fit CSS 属性指定可替换元素（例如：<img> 或 <video>）的内容应该如何适应到其使用高度和宽度确定的框。你可以通过使用 object-position 属性来切换被替换元素的内容对象在元素框内的对齐方式。
+
+问：CSS 的 object-position 属性控制什么？
+答：CSS 属性 object-position 规定了可替换元素的内容，在这里我们称其为对象（即 object-position 中的 object）在其内容框中的位置。可替换元素的内容框中未被对象所覆盖的部分，则会显示该元素的背景。你还可以使用 object-fit 属性来改变可替换元素的对象的内在的大小（即它看上去的大小）的调整方式，借助拉伸与缩放等使对象更好地适应元素的内容框。
+
+问：CSS 的 opacity 属性控制什么？
+答：opacity 属性指定了一个元素的不透明度。换言之，opacity 属性指定了一个元素后面的背景的被覆盖程度。当 opacity 属性的值应用于某个元素上时，是把这个元素（包括它的内容）当成一个整体看待，即使这个值没有被子元素继承。因此，一个元素和它包含的子元素都会具有和元素背景相同的透明度，哪怕这个元素和它的子元素有不同的 opacity 属性值。
+
+问：CSS 的 print-color-adjust 属性控制什么？
+答：print-color-adjust CSS 属性用于设置用户代理在输出设备上优化元素外观时可以采取的措施。默认情况下，浏览器可根据输出设备的类型和功能，对元素的外观进行必要和谨慎的调整。
+
+问：CSS 的 shape-image-threshold 属性控制什么？
+答：CSS 属性 shape-image-threshold 通过设定一个 alpha 通道的界限值来提取shape-outside 值为图像的形状。
+
+问：CSS 的 shape-margin 属性控制什么？
+答：CSS 属性 shape-margin 用于设定由shape-outside创建的 CSS 形状的外边距。
+
+问：CSS 的 shape-outside 属性控制什么？
+答：shape-outside 的 CSS 属性定义了一个可以是非矩形的形状，相邻的内联内容应围绕该形状进行包装。默认情况下，内联内容包围其边距框; shape-outside提供了一种自定义此包装的方法，可以将文本包装在复杂对象周围而不是简单的框中。
+
+问：CSS 的 visibility 属性控制什么？
+答：visibility CSS 属性显示或隐藏元素而不更改文档的布局。该属性还可以隐藏 <table> 中的行或列。

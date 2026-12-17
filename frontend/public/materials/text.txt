@@ -1,0 +1,176 @@
+问：CSS 的 content 属性控制什么？
+答：CSS 的 content CSS 属性用于在元素的 ::before 和 ::after 伪元素中插入内容。使用 content 属性插入的内容都是匿名的可替换元素。
+
+问：CSS 的 content-visibility 属性控制什么？
+答：CSS 属性 content-visibility 控制元素是否渲染其内容，以及施加一组强局限，由此允许用户代理有机会在不需要时省略大片的布局和渲染工作。此属性使用户代理得以在不需要时跳过元素的渲染工作（包括布局和绘制）——由此使页面的初始加载明显变快。
+
+问：CSS 的 counter-increment 属性控制什么？
+答：counter-increment CSS 属性可用于按指定值增加或减少命名的 CSS 计数器的数值，或用于阻止所有计数器或某个特定计数器的值发生变化。如果在由空格分隔的计数器和值列表中某个命名计数器不存在，则会创建该计数器。如果列表中的某个计数器未提供数值，则其值会增加 1。计数器的值可以通过 counter-reset CSS 属性重置为任意整数。
+
+问：CSS 的 counter-reset 属性控制什么？
+答：counter-reset CSS 属性用于创建具名 CSS 计数器，并将其初始化为指定值。它支持创建从 1 向上计数到元素数量的计数器，以及从元素数量向下计数到 1 的计数器。
+
+问：CSS 的 counter-set 属性控制什么？
+答：counter-set CSS 属性将 CSS 计数器设置为给定值。它会操作现有计数器的值，并且只有在元素上没有给定名称的计数器时才会创建新计数器。
+
+问：CSS 的 direction 属性控制什么？
+答：direction CSS 属性用于设置文本、表格列和水平溢出的方向。对于从右到左书写的语言（如希伯来语或阿拉伯语），应将该属性设置为 rtl；对于从左到右书写的语言（如英语和大多数其他语言），则应将该属性设置为 ltr。
+
+问：CSS 的 font-family 属性控制什么？
+答：font-family CSS 属性允许你通过给定一个有先后顺序的，由字体名或者字体族名组成的列表来为选定的元素设置字体。
+
+问：CSS 的 font-feature-settings 属性控制什么？
+答：font-feature-settings 属性用于控制 OpenType 字体中的高级印刷功能。
+
+问：CSS 的 font-kerning 属性控制什么？
+答：font-kerning CSS 属性设置是否使用字体中储存的字距信息。
+
+问：CSS 的 font-language-override 属性控制什么？
+答：font-language-override CSS 属性控制在指定的语言中使用特定的字形。
+
+问：CSS 的 font-palette 属性控制什么？
+答：font-palette CSS 属性允许用户代理指定某个字体所包含众多调色板中的其中一个。用户还可以通过使用 @font-palette-values @ 规则来覆盖调色板中的值或创建一个新的调色板。
+
+问：CSS 的 font-size 属性控制什么？
+答：font-size CSS 属性设置字体大小。更改字体大小还会更新字体大小相关的 <length> 单位，例如 em、ex 等。
+
+问：CSS 的 font-stretch 属性控制什么？
+答：font-stretch CSS 属性可从字体中选择正常、压缩或扩展的字体外观。
+
+问：CSS 的 font-style 属性控制什么？
+答：font-style CSS 属性允许你选择 font-family 字体下的 italic 或 oblique 样式。
+
+问：CSS 的 font-synthesis 属性控制什么？
+答：font-synthesis CSS 属性控制浏览器可以合成（synthesize）哪些缺失的字体，粗体或斜体。
+
+问：CSS 的 font-variant 属性控制什么？
+答：font-variant 属性是font-variant-caps, font-variant-numeric, font-variant-alternates, font-variant-ligatures, font-variant-east-asian等属性的简写。你也可以使用简写 font 设定font-variant在 CSS Level 2 (Revision 1) 中的值（即normal 或 small-caps）。
+
+问：CSS 的 font-variant-alternates 属性控制什么？
+答：font-variant-alternates CSS 属性控制备用字体的使用。这些替代字体可以通过@font-feature-values中定义的替代名称来引用。
+
+问：CSS 的 font-variant-caps 属性控制什么？
+答：CSS属性 font-variant-caps 使你可以控制大写字母特殊字符的使用。
+
+问：CSS 的 font-variant-ligatures 属性控制什么？
+答：font-variant-ligatures CSS 属性控制它所作用元素的文本内容使用哪些连字和上下文形式。这样可以使最终文本的形式更加协调。
+
+问：CSS 的 font-variant-numeric 属性控制什么？
+答：font-variant-numeric CSS 属性控制数字、分数和序号标记的替代字形的使用。
+
+问：CSS 的 font-variation-settings 属性控制什么？
+答：font-variation-settings CSS 属性为可变字体特性提供了底层控制，让你可以指定要改变的特性的四字母轴名称及其值。
+
+问：CSS 的 font-weight 属性控制什么？
+答：font-weight CSS 属性指定了字体的粗细程度。一些字体只提供 normal 和 bold 两种值。
+
+问：CSS 的 hanging-punctuation 属性控制什么？
+答：hanging-punctuation CSS 属性指定标点符号是否应悬挂在文本行的开头或末尾。悬挂的标点可以放在行框外侧。
+
+问：CSS 的 hyphens 属性控制什么？
+答：CSS 属性 hyphens 告知浏览器在换行时如何使用连字符连接单词。可以完全阻止使用连字符，也可以控制浏览器什么时候使用，或者让浏览器决定什么时候使用。连字规则具有语言特定性。在 HTML 中，语言由 lang 属性决定，浏览器只会在当前属性存在且有合适的连字字典可用的情况使用连字进行连接。在 XML 中，必须使用 xml:lang 属性。
+
+问：CSS 的 line-break 属性控制什么？
+答：设置 CSS 属性 line-break 可以用来处理如何断开（break lines）带有标点符号的中文、日文或韩文（CJK）文本的行。
+
+问：CSS 的 line-clamp 属性控制什么？
+答：CSS 属性 line-clamp 用于将区块容器的内容限制为指定的行数。
+
+问：CSS 的 line-height 属性控制什么？
+答：line-height CSS 属性用于设置多行元素的空间量，如多行文本的间距。对于块级元素，它指定元素行盒（line boxes）的最小高度。对于非可替换的 inline 元素，它用于计算行盒（line box）的高度。
+
+问：CSS 的 list-style 属性控制什么？
+答：list-style CSS 属性是一个简写对属性集合，包括list-style-type, list-style-image, 和 list-style-position。CSS list-style 属性是设置list-style-type, list-style-image 和 list-style-position 的简写属性。
+
+问：CSS 的 list-style-image 属性控制什么？
+答：list-style-image 属性用来指定一个能用来作为列表元素标记的图片。通常来说使用list-style较为方便。
+
+问：CSS 的 list-style-position 属性控制什么？
+答：list-style-position 属性指定标记框在主体块框中的位置。使用助记符list-style更方便。
+
+问：CSS 的 list-style-type 属性控制什么？
+答：CSS 属性 list-style-type 可以设置列表元素的 marker（比如圆点、符号、或者自定义计数器样式）。
+
+问：CSS 的 tab-size 属性控制什么？
+答：tab-size CSS 属性用于自定义制表符（U+0009）的宽度。
+
+问：CSS 的 text-align-last 属性控制什么？
+答：CSS 属性 text-align-last 指定一行或者块中的最后一行在被强制换行之前的对齐规则。
+
+问：CSS 的 text-autospace 属性控制什么？
+答：text-autospace CSS 属性允许指定中日韩（CJK）字符和非中日韩字符之间的间距行为。
+
+问：CSS 的 text-decoration 属性控制什么？
+答：text-decoration CSS 简写属性设置文本上的装饰性线条的外观。它是 text-decoration-line、text-decoration-color、text-decoration-style 和较新的 text-decoration-thickness 属性的缩写。
+
+问：CSS 的 text-decoration-color 属性控制什么？
+答：CSS 属性 text-decoration-color 用于设置文本修饰线的颜色，文本修饰线是通过 text-decoration-line 属性指定的。修饰线包括下划线、上划线、删除线和波浪线，波浪线的典型用途是标明内容拼写错误（仅举例）。被指定的颜色会作用到该属性值有效范围内的所有修饰线上。
+
+问：CSS 的 text-decoration-line 属性控制什么？
+答：CSS 属性 text-decoration-line 用于设置元素中的文本的修饰类型。当要设置多个线修饰属性时，用 text-decoration 简写属性会比分别写多个属性更方便。
+
+问：CSS 的 text-decoration-skip 属性控制什么？
+答：CSS text-decoration-skip 属性定义了元素哪些部分的内容需要被文本修饰所跳过。它可以控制所有该元素或该元素的祖先所绘制的文本修饰线。
+
+问：CSS 的 text-decoration-style 属性控制什么？
+答：CSS 属性 text-decoration-style 用于设置由 text-decoration-line 设定的线的样式。线的样式会应用到所有被 text-decoration-line 设定的线，不能为其中的每条线设置不同的样式。当要设置多个线修饰属性时，用 text-decoration 简写属性会比分别写多个属性更方便。
+
+问：CSS 的 text-decoration-thickness 属性控制什么？
+答：CSS 属性 text-decoration-thickness 用于设置元素中文本所使用的装饰线（如 line-through、underline 或 overline）的笔触粗细。
+
+问：CSS 的 text-emphasis 属性控制什么？
+答：CSS 属性 text-emphasis 将强调标记应用到除去空格和控制字符的文本。这个值是 text-emphasis-style 和 text-emphasis-color 的简写属性。
+
+问：CSS 的 text-emphasis-color 属性控制什么？
+答：CSS 属性 text-emphasis-color 设置强调色。这个值也可以使用简写属性 text-emphasis 来设置。
+
+问：CSS 的 text-emphasis-position 属性控制什么？
+答：CSS 属性 text-emphasis-position 设置强调标记的位置。强调标记（如注音字符）在没有足够空间时，会自动增加行高。
+
+问：CSS 的 text-emphasis-style 属性控制什么？
+答：CSS 属性 text-emphasis-style 设置强调标记的样式。这个值也可以使用简写属性 text-emphasis 来设置。
+
+问：CSS 的 text-justify 属性控制什么？
+答：CSS 属性 text-justify 定义的是当文本的 text-align 属性被设置为 :justify 时的齐行方法。
+
+问：CSS 的 text-orientation 属性控制什么？
+答：text-orientation CSS 属性设定行中字符的方向。但它仅影响纵向模式（当 writing-mode 的值不是horizontal-tb）下的文本。此属性在控制使用竖排文字的语言的显示上很有作用，也可以用来构建垂直的表格头。
+
+问：CSS 的 text-overflow 属性控制什么？
+答：text-overflow CSS 属性用于确定如何提示用户存在隐藏的溢出内容。其形式可以是裁剪、显示一个省略号（“…”）或显示一个自定义字符串。
+
+问：CSS 的 text-rendering 属性控制什么？
+答：text-rendering CSS 属性向渲染引擎提供信息，说明在渲染文本时应针对哪些方面进行优化。浏览器会在速度、清晰度、几何精度之间进行权衡。
+
+问：CSS 的 text-shadow 属性控制什么？
+答：text-shadow 为文字添加阴影。可以为文字与 decoration 添加多个阴影，阴影值之间用逗号隔开。每个阴影值由元素在 X 和 Y 方向的偏移量、模糊半径和颜色值组成。
+
+问：CSS 的 text-size-adjust 属性控制什么？
+答：text-size-adjust CSS 控制将一些手机或平板设备上使用的文本溢出算法（text inflation algorithm）。其他类型的设备上的浏览器会忽略此属性。因为许多网站还没有适配屏幕较小的设备，移动设备的浏览器和桌面浏览器在渲染网页时可能会有不同。它们不是以设备屏幕宽度布局网页，而是用比屏幕宽一些的视口去布局网页，通常是 800 到 1000 像素。为了将视口上的布局映射到原始设备屏幕上，手机浏览器要么只渲染整个页面的一部分，要么将视窗缩放至原始屏幕大小。
+
+问：CSS 的 text-transform 属性控制什么？
+答：text-transform CSS 属性指定如何将元素的文本大写。它可以用于使文本显示为全大写或全小写，也可单独对每一个单词进行操作。
+
+问：CSS 的 text-underline-offset 属性控制什么？
+答：CSS 的 text-underline-offset 属性设置文本装饰下划线（使用 text-decoration 应用）与其原始位置的偏移距离。
+
+问：CSS 的 text-underline-position 属性控制什么？
+答：当 text-decoration属性的值设置为 underline 之后，可以用 text-underline-position 属性为其设置下划线的位置。
+
+问：CSS 的 unicode-bidi 属性控制什么？
+答：CSS unicode-bidi 属性，和 direction 属性，决定如何处理文档中的双书写方向文本（bidirectional text）。比如，如果一块内容同时包含有从左到右书写和从右到左书写的文本，那么用户代理（the user-agent）会使用复杂的 Unicode 算法来决定如何显示文本。unicode-bidi 属性会覆盖此算法，允许开发人员控制文本嵌入（text embedding）。
+
+问：CSS 的 vertical-align 属性控制什么？
+答：CSS vertical-align 属性用来指定行内（inline）、行内区块（inline-block）、表格单元格（table-cell）盒子的垂直对齐方式。
+
+问：CSS 的 white-space 属性控制什么？
+答：white-space CSS 属性用于设置如何处理元素内的空白字符。
+
+问：CSS 的 word-break 属性控制什么？
+答：CSS 属性 word-break 指定了怎样在单词内断行。
+
+问：CSS 的 word-spacing 属性控制什么？
+答：CSS 属性 word-spacing 用于设置单词之间以及标签之间的空格长度。
+
+问：CSS 的 writing-mode 属性控制什么？
+答：writing-mode 属性定义了文本水平或垂直排布以及在块级元素中文本的行进方向。为整个文档设置该属性时，应在根元素上设置它（对于 HTML 文档，应该在 html 元素上设置）

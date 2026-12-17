@@ -1,0 +1,119 @@
+问：CSS 的 animation 属性控制什么？
+答：CSS animation 属性是 animation-name，animation-duration, animation-timing-function，animation-delay，animation-iteration-count，animation-direction，animation-fill-mode 和 animation-play-state 属性的一个简写属性形式。
+
+问：CSS 的 animation-delay 属性控制什么？
+答：animation-delay CSS 属性指定从应用动画到元素开始执行动画之前等待的时间量。动画可以稍后开始、立即从开头开始或立即开始并在动画中途播放。
+
+问：CSS 的 animation-direction 属性控制什么？
+答：animation-direction CSS 属性设置动画是应正向播放、反向播放还是在正向和反向之间交替播放。
+
+问：CSS 的 animation-duration 属性控制什么？
+答：animation-duration CSS 属性设置动画完成一个动画周期所需的时间。
+
+问：CSS 的 animation-fill-mode 属性控制什么？
+答：CSS 属性 animation-fill-mode 设置 CSS 动画在执行之前和之后如何将样式应用于其目标。
+
+问：CSS 的 animation-name 属性控制什么？
+答：animation-name CSS 属性指定一个或多个 @keyframes at-rule 的名称，这些 at-rule 描述了要应用于元素的动画。多个 @keyframes at-rule 以逗号分隔的名称列表的形式指定。如果指定的名称不匹配任何 @keyframes at-rule，则不会对任何属性进行动画处理。
+
+问：CSS 的 animation-play-state 属性控制什么？
+答：animation-play-state CSS 属性设置动画是运行还是暂停。
+
+问：CSS 的 animation-timing-function 属性控制什么？
+答：animation-timing-function CSS 属性设置动画在每个周期的持续时间内如何进行。
+
+问：CSS 的 backface-visibility 属性控制什么？
+答：CSS 属性 backface-visibility 指定当元素背面朝向观察者时是否可见。
+
+问：CSS 的 cursor 属性控制什么？
+答：cursor CSS 属性设置光标的类型（如果有），在鼠标指针悬停在元素上时显示相应样式。
+
+问：CSS 的 offset 属性控制什么？
+答：offset CSS 简写属性设置了沿定义的路径为元素设置动画所需的所有属性。
+
+问：CSS 的 overscroll-behavior 属性控制什么？
+答：overscroll-behavior CSS 属性是 overscroll-behavior-x 和 overscroll-behavior-y 属性的合并写法，让你可以控制浏览器过度滚动时的表现——也就是滚动到边界。
+
+问：CSS 的 overscroll-behavior-x 属性控制什么？
+答：overscroll-behavior-x 这个 CSS 属性用来控制当滚动到区域的水平边界时的浏览器行为。
+
+问：CSS 的 overscroll-behavior-y 属性控制什么？
+答：overscroll-behavior-y CSS 属性设置浏览器在到达滚动区域的垂直边界时的行为。
+
+问：CSS 的 perspective 属性控制什么？
+答：CSS 属性 perspective 指定了观察者与 z=0 平面的距离，使具有三维位置变换的元素产生透视效果。z>0 的三维元素比正常大，而 z<0 时则比正常小，大小程度由该属性的值决定。
+
+问：CSS 的 perspective-origin 属性控制什么？
+答：CSS 属性 perspective-origin 指定了观察者的位置，用作 perspective 属性的消失点。
+
+问：CSS 的 pointer-events 属性控制什么？
+答：pointer-events CSS 属性指定在什么情况下 (如果有) 某个特定的图形元素可以成为鼠标事件的 target。
+
+问：CSS 的 resize 属性控制什么？
+答：CSS 属性 resize 用于设置元素是否可调整尺寸，以及可调整的方向。
+
+问：CSS 的 rotate 属性控制什么？
+答：rotate 属性允许你单独设置 transform 的旋转属性。这种映射方式可以让我们更方便的设置我们想要的效果，并且避免了简写形式需要记忆属性顺序的不方便之处。
+
+问：CSS 的 scale 属性控制什么？
+答：CSS 属性 scale 允许你可以分别且独立地指定 CSS 属性 transform 缩放的比例。这更好地映射到典型的 UI（用户界面）用法中，并免去了在指定变换值时必须记住变换函数的精确顺序的麻烦。
+
+问：CSS 的 scroll-behavior 属性控制什么？
+答：当用户手动导航或者 CSSOM scrolling API 触发滚动操作时，CSS 属性 scroll-behavior 为一个滚动框指定滚动行为，其他任何的滚动，例如那些由于用户行为而产生的滚动，不受这个属性的影响。在根元素中指定这个属性时，它反而适用于视窗。
+
+问：CSS 的 scroll-snap-align 属性控制什么？
+答：scroll-snap-align 属性将盒子的吸附位置指定为其吸附区域（作为对齐对象）在其吸附容器的吸附口（作为对齐容器）中的对齐方式。其两值分别指定了在块向轴盒行向轴上的吸附对齐方式。若仅指定一值，则第二值默认为同一值。
+
+问：CSS 的 scroll-snap-stop 属性控制什么？
+答：CSS 属性 scroll-snap-stop 定义了滚动容器是否可“越过”吸附位置。
+
+问：CSS 的 scroll-snap-type 属性控制什么？
+答：CSS 属性 scroll-snap-type 设置了在有滚动容器的情形下吸附至吸附点的严格程度。
+
+问：CSS 的 scrollbar-color 属性控制什么？
+答：scrollbar-color CSS 属性设置滚动条轨道（track）和滑块（thumb）的颜色。轨道是指滚动条的背景，其一般是固定且与滚动位置无关的。滑块是指滚动条的滑动部分，其通常浮动于轨道的顶部。当为文档的根元素设置了 scrollbar-color 值时，这些值将被应用于视口滚动条。
+
+问：CSS 的 scrollbar-width 属性控制什么？
+答：scrollbar-width 属性允许开发者在元素显示滚动条时设置滚动条的最大宽度。
+
+问：CSS 的 touch-action 属性控制什么？
+答：CSS 属性 touch-action 用于设置触摸屏用户如何操纵元素的区域 (例如，浏览器内置的缩放功能)。
+
+问：CSS 的 transform 属性控制什么？
+答：CSS transform 属性允许你旋转、缩放、倾斜或平移给定元素。这是通过修改 CSS 视觉格式化模型的坐标空间实现的。
+
+问：CSS 的 transform-box 属性控制什么？
+答：transform-box 属性定义了与 transform、transform-origin 这两个属性有关联的布局框。
+
+问：CSS 的 transform-origin 属性控制什么？
+答：transform-origin CSS 属性让你更改一个元素变形的原点。
+
+问：CSS 的 transform-style 属性控制什么？
+答：CSS 属性 transform-style 设置元素的子元素是位于 3D 空间中还是平面中。
+
+问：CSS 的 transition 属性控制什么？
+答：transition CSS 属性是 transition-property、transition-duration、transition-timing-function 和 transition-delay 的一个简写属性。
+
+问：CSS 的 transition-delay 属性控制什么？
+答：CSS 的transition-delay属性规定了在过渡效果开始作用之前需要等待的时间。值以秒（s）或毫秒（ms）为单位，表明动画过渡效果将在何时开始。取值为正时会延迟一段时间来响应过渡效果；取值为负时会导致过渡立即开始。你可以指定多个延迟时间，每个延迟将会分别作用于你所指定的相符合的 css 属性（transition-property）
+
+问：CSS 的 transition-duration 属性控制什么？
+答：transition-duration 属性以秒或毫秒为单位指定过渡动画所需的时间。默认值为 0s，表示不出现过渡动画。可以指定多个时长，每个时长会被应用到由 transition-property 指定的对应属性上。如果指定的时长个数小于属性个数，那么时长列表会重复。如果时长列表更长，那么该列表会被裁减。两种情况下，属性列表都保持不变。
+
+问：CSS 的 transition-property 属性控制什么？
+答：transition-property 指定应用过渡属性的名称。
+
+问：CSS 的 transition-timing-function 属性控制什么？
+答：CSS transition-timing-function 属性设置如何计算受过渡效果影响的 CSS 属性的中间值。
+
+问：CSS 的 translate 属性控制什么？
+答：CSS 属性 translate 允许你单独地指定平移变换，而不必依赖 transform 属性。这种方式更符合典型的用户界面使用场景，并且避免了在 transform 值中必须记住各个变换函数的精确顺序。
+
+问：CSS 的 user-select 属性控制什么？
+答：user-select CSS 属性用于控制用户是否可以选择文本。这不会对作为浏览器用户界面（即 chrome）的一部分的内容加载产生任何影响，除非是在文本框中。
+
+问：CSS 的 view-transition-name 属性控制什么？
+答：view-transition-name CSS 属性为选中的元素提供了一个独特的标识名称（一个 custom-ident），并使其参与与根视图过渡分开的视图过渡——或者如果指定了 none 值，则不参与任何视图过渡。
+
+问：CSS 的 will-change 属性控制什么？
+答：CSS 属性 will-change 向浏览器提示元素预计将如何发生变化。浏览器可能会在元素实际发生变化之前进行优化。此类优化通过在实际需要之前完成可能耗时的操作，从而提高页面的响应速度。

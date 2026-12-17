@@ -1,0 +1,299 @@
+问：CSS 的 border 属性控制什么？
+答：CSS 的 border 属性是一个用于设置各种单独的边界属性的简写属性。border 可以用于设置一个或多个以下属性的值：border-width、border-style、border-color。
+
+问：CSS 的 border-block 属性控制什么？
+答：CSS 属性 border-block 为简写属性，用于在样式表中的某处同时设置逻辑块向边框的各属性值。
+
+问：CSS 的 border-block-color 属性控制什么？
+答：CSS 属性 border-block-color 定义了元素的逻辑块向的边框颜色，并根据元素的书写模式、行内方向和文本朝向对应至实体边框颜色。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-color 和 border-bottom-color，或者 border-right-color 和 border-left-color 属性。
+
+问：CSS 的 border-block-end 属性控制什么？
+答：CSS 属性 border-block-end 为简写属性，用于在样式表中的某处同时设置逻辑块末边框的各属性值。
+
+问：CSS 的 border-block-end-color 属性控制什么？
+答：CSS 属性 border-block-end-color 定义了元素的逻辑块末的边框颜色，并根据元素的书写模式、行内方向和文本朝向对应至实体边框颜色。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-color、border-right-color、border-bottom-color 或 border-left-color 属性。
+
+问：CSS 的 border-block-end-style 属性控制什么？
+答：CSS 属性 border-block-end-style 定义了元素的逻辑块末的边框线型，并根据元素的书写模式、行内方向和文本朝向对应至实体边框线型。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-style、border-right-style、border-bottom-style 或 border-left-style 属性。
+
+问：CSS 的 border-block-end-width 属性控制什么？
+答：CSS 属性 border-block-end-width 定义了元素的逻辑块末的边框宽度，并根据元素的书写模式、行内方向和文本朝向对应至实体边框宽度。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-width、border-right-width、border-bottom-width 或 border-left-width 属性。
+
+问：CSS 的 border-block-start 属性控制什么？
+答：CSS 属性 border-block-start 为简写属性，用于在样式表中的某处同时设置逻辑块首边框的各属性值。
+
+问：CSS 的 border-block-start-color 属性控制什么？
+答：CSS 属性 border-block-start-color 定义了元素的逻辑块首的边框颜色，并根据元素的书写模式、行内方向和文本朝向对应至实体边框颜色。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-color、border-right-color、border-bottom-color 或 border-left-color 属性。
+
+问：CSS 的 border-block-start-style 属性控制什么？
+答：CSS 属性 border-block-start-style 定义了元素的逻辑块首的边框线型，并根据元素的书写模式、行内方向和文本朝向对应至实体边框线型。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-style、border-right-style、border-bottom-style 或 border-left-style 属性。
+
+问：CSS 的 border-block-start-width 属性控制什么？
+答：CSS 属性 border-block-start-width 定义了元素的逻辑块首的边框宽度，并根据元素的书写模式、行内方向和文本朝向对应至实体边框宽度。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-width、border-right-width、border-bottom-width 或 border-left-width 属性。
+
+问：CSS 的 border-block-style 属性控制什么？
+答：CSS 属性 border-block-style 定义了元素的逻辑块向的边框线型，并根据元素的书写模式、行内方向和文本朝向对应至实体边框线型。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-style 和 border-bottom-style，或者 border-left-style 和 border-right-style 属性。
+
+问：CSS 的 border-block-width 属性控制什么？
+答：CSS 属性 border-block-width 定义了元素的逻辑块向的边框宽度，并根据元素的书写模式、行内方向和文本朝向对应至实体边框宽度。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-width 和 border-bottom-width，或者 border-left-width 和 border-right-width 属性。
+
+问：CSS 的 border-bottom 属性控制什么？
+答：border-bottom 简写属性把下边框的所有属性：border-bottom-color，border-bottom-style 与 border-bottom-width 设置到了一个声明中。这些属性描述了元素的下边框样式。
+
+问：CSS 的 border-bottom-color 属性控制什么？
+答：border-bottom-color 属性设置一个元素底部边框的颜色。应当指出，在多数情况下，CSS 简写属性 border-color 或 border-bottom 更方便实用。
+
+问：CSS 的 border-bottom-left-radius 属性控制什么？
+答：CSS 属性 border-bottom-left-radius 通过指定定义元素左下角曲率的椭圆的半径（或半长轴和半短轴的半径），对元素的左下角进行圆角处理。
+
+问：CSS 的 border-bottom-style 属性控制什么？
+答：CSS 属性 border-bottom-style 设置元素底部 border 的线条样式。
+
+问：CSS 的 border-bottom-width 属性控制什么？
+答：CSS 属性 border-bottom-width 设置一个元素的底部边框宽度。
+
+问：CSS 的 border-collapse 属性控制什么？
+答：border-collapse CSS 属性是用来决定表格的边框是分开的还是合并的。在分隔模式下，相邻的单元格都拥有独立的边框。在合并模式下，相邻单元格共享边框。
+
+问：CSS 的 border-color 属性控制什么？
+答：CSS 属性 border-color 是一个用于设置元素四个边框颜色的快捷属性： border-top-color、border-right-color、border-bottom-color、border-left-color。
+
+问：CSS 的 border-end-end-radius 属性控制什么？
+答：CSS 属性 border-end-end-radius 定义了元素的逻辑边框半径，并根据元素的书写模式、行内方向和文本朝向对应至实体边框半径。此属性便于构建适应各种文本朝向和书写模式的样式。
+
+问：CSS 的 border-end-start-radius 属性控制什么？
+答：CSS 属性 border-end-start-radius 定义了元素的逻辑边框半径，并根据元素的书写模式、行内方向和文本朝向对应至实体边框半径。此属性便于构建适应各种文本朝向和书写模式的样式。
+
+问：CSS 的 border-image 属性控制什么？
+答：border-image CSS 属性在给定元素的周围绘制图像，取代元素的常规边框。
+
+问：CSS 的 border-image-slice 属性控制什么？
+答：border-image-slice CSS 属性将使用 border-image-source 引用的图像划分为多个区域。这些区域组成了一个元素的边框图像。
+
+问：CSS 的 border-image-source 属性控制什么？
+答：border-image-source CSS 属性设置用以创建元素边框图像的源图像。
+
+问：CSS 的 border-inline 属性控制什么？
+答：CSS 属性 border-inline 为简写属性，用于在样式表中的某处同时设置逻辑行向边框的各属性值。
+
+问：CSS 的 border-inline-color 属性控制什么？
+答：CSS 属性 border-inline-color 定义了元素的逻辑行向的边框颜色，并根据元素的书写模式、行内方向和文本朝向对应至实体边框颜色。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-color 和 border-bottom-color，或者 border-right-color 和 border-left-color 属性。
+
+问：CSS 的 border-inline-end 属性控制什么？
+答：CSS 属性 border-inline-end 为简写属性，用于在样式表中的某处同时设置逻辑行末边框的各属性值。
+
+问：CSS 的 border-inline-end-color 属性控制什么？
+答：CSS 属性 border-inline-end-color 定义了元素的逻辑行末的边框颜色，并根据元素的书写模式、行内方向和文本朝向对应至实体边框颜色。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-color、border-right-color、border-bottom-color 或 border-left-color 属性。
+
+问：CSS 的 border-inline-end-style 属性控制什么？
+答：CSS 属性 border-inline-end-style 定义了元素的逻辑行末的边框线型，并根据元素的书写模式、行内方向和文本朝向对应至实体边框线型。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-style、border-right-style、border-bottom-style 或 border-left-style 属性。
+
+问：CSS 的 border-inline-end-width 属性控制什么？
+答：CSS 属性 border-inline-end-width 定义了元素的逻辑行末的边框宽度，并根据元素的书写模式、行内方向和文本朝向对应至实体边框宽度。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-width、border-right-width、border-bottom-width 或 border-left-width 属性。
+
+问：CSS 的 border-inline-start 属性控制什么？
+答：CSS 属性 border-inline-start 为简写属性，用于在样式表中的某处同时设置逻辑行首边框的各属性值。
+
+问：CSS 的 border-inline-start-color 属性控制什么？
+答：CSS 属性 border-inline-start-color 定义了元素的逻辑行首的边框颜色，并根据元素的书写模式、行内方向和文本朝向对应至实体边框颜色。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-color、border-right-color、border-bottom-color 或 border-left-color 属性。
+
+问：CSS 的 border-inline-start-style 属性控制什么？
+答：CSS 属性 border-inline-start-style 定义了元素的逻辑行首的边框线型，并根据元素的书写模式、行内方向和文本朝向对应至实体边框线型。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-style、border-right-style、border-bottom-style 或 border-left-style 属性。
+
+问：CSS 的 border-inline-start-width 属性控制什么？
+答：CSS 属性 border-inline-start-width 定义了元素的逻辑行首的边框宽度，并根据元素的书写模式、行内方向和文本朝向对应至实体边框宽度。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-width、border-right-width、border-bottom-width 或 border-left-width 属性。
+
+问：CSS 的 border-inline-style 属性控制什么？
+答：CSS 属性 border-inline-style 定义了元素的逻辑行向的边框线型，并根据元素的书写模式、行内方向和文本朝向对应至实体边框线型。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-style 和 border-bottom-style，或者 border-left-style 和 border-right-style 属性。
+
+问：CSS 的 border-inline-width 属性控制什么？
+答：CSS 属性 border-inline-width 定义了元素的逻辑行向的边框宽度，并根据元素的书写模式、行内方向和文本朝向对应至实体边框宽度。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 border-top-width 和 border-bottom-width，或者 border-left-width 和 border-right-width 属性。
+
+问：CSS 的 border-left 属性控制什么？
+答：CSS 属性 border-left 是属性border-left-color, border-left-style, 和border-left-width的三者的缩写。这些属性都是在描述一个元素的左边的边框border。
+
+问：CSS 的 border-left-color 属性控制什么？
+答：border-left-color 属性设置元素的左边框颜色。值得注意的是，在大数情况下使用 border-color 或 border-left 更加方便和普遍。
+
+问：CSS 的 border-left-style 属性控制什么？
+答：border-left-style CSS 属性设置元素左边 border 的线条样式。
+
+问：CSS 的 border-left-width 属性控制什么？
+答：CSS 的 border-left-width 属性用来设置盒子的左边框的宽度。
+
+问：CSS 的 border-radius 属性控制什么？
+答：CSS 属性 border-radius 允许你设置元素的外边框圆角。当使用一个半径时确定一个圆形，当使用两个半径时确定一个椭圆。这个（椭）圆与边框的交集形成圆角效果。
+
+问：CSS 的 border-right 属性控制什么？
+答：border-right CSS 简写属性用于设置元素右边框的所有属性。
+
+问：CSS 的 border-right-color 属性控制什么？
+答：border-right-color CSS 属性用来设置元素右边的 border. 这个属性的值也可以通过简写的 CSS 属性 border-color 或border-right来设置。
+
+问：CSS 的 border-right-width 属性控制什么？
+答：CSS 属性 border-right-width 用于设置元素右边框的宽度。
+
+问：CSS 的 border-start-end-radius 属性控制什么？
+答：CSS 属性 border-start-end-radius 定义了元素的逻辑边框半径，并根据元素的书写模式、行内方向和文本朝向对应至实体边框半径。此属性便于构建适应各种文本朝向和书写模式的样式。
+
+问：CSS 的 border-start-start-radius 属性控制什么？
+答：CSS 属性 border-start-start-radius 定义了元素的逻辑边框半径，并根据元素的书写模式、行内方向和文本朝向对应至实体边框半径。此属性便于构建适应各种文本朝向和书写模式的样式。
+
+问：CSS 的 border-top 属性控制什么？
+答：CSS 简写属性 border-top 用于设置元素上边框的所有属性。
+
+问：CSS 的 border-top-color 属性控制什么？
+答：border-top-color 属性用以设置某元素顶部 border的颜色。通常，用border-color 或 border-top 设置该颜色更为便捷可取。
+
+问：CSS 的 border-top-left-radius 属性控制什么？
+答：border-top-left-radius 用来设置元素左上角的圆角效果。这段圆弧（角）可以是圆或椭圆的一部分。如果其中有一个值为 0，那么将无圆角效果。
+
+问：CSS 的 border-width 属性控制什么？
+答：border-width CSS 简写属性用于设置元素边框的宽度。
+
+问：CSS 的 box-shadow 属性控制什么？
+答：CSS box-shadow 属性用于在元素的框架上添加阴影效果。你可以在同一个元素上设置多个阴影效果，并用逗号将他们分隔开。该属性可设置的值包括阴影的 X 轴偏移量、Y 轴偏移量、模糊半径、扩散半径和颜色。
+
+问：CSS 的 margin 属性控制什么？
+答：margin 属性为给定元素设置所有四个（上右下左）方向的外边距属性。也就是 margin-top、margin-right、margin-bottom 和 margin-left 四个外边距属性设置的简写。
+
+问：CSS 的 margin-block 属性控制什么？
+答：CSS 简写属性 margin-block 定义了元素的逻辑块首和块末外边距，并根据元素的书写模式、行内方向和文本朝向对应至实体外边距。
+
+问：CSS 的 margin-block-end 属性控制什么？
+答：CSS 属性 margin-block-end 定义了元素的逻辑块末外边距，并根据元素的书写模式、行内方向和文本朝向对应至实体外边距。
+
+问：CSS 的 margin-block-start 属性控制什么？
+答：CSS 属性 margin-block-start 定义了元素的逻辑块首外边距，并根据元素的书写模式、行内方向和文本朝向对应至实体外边距。
+
+问：CSS 的 margin-inline 属性控制什么？
+答：CSS 简写属性 margin-inline 定义了元素的逻辑行首和行末外边距，并根据元素的书写模式、行内方向和文本朝向对应至实体外边距。
+
+问：CSS 的 margin-inline-end 属性控制什么？
+答：margin-inline-end CSS 属性定义元素的逻辑行末外边距，根据元素的书写模式、行内方向和文本朝向映射为实体外边距。换句话说，它根据 writing-mode、direction 和 text-orientation 属性的值对应于 margin-top、margin-right、margin-bottom 或 margin-left 属性。
+
+问：CSS 的 margin-inline-start 属性控制什么？
+答：margin-inline-start CSS 属性定义元素的逻辑行首外边距，根据元素的书写模式、行内方向和文本朝向映射为实体的外边距。它根据 writing-mode、direction 和 text-orientation 属性的值对应于 margin-top、margin-right、margin-bottom 或 margin-left 属性。
+
+问：CSS 的 margin-left 属性控制什么？
+答：margin-left CSS 属性设置元素左侧的外边距区域。正值使其远离相邻元素，负值使其更加靠近。
+
+问：CSS 的 margin-right 属性控制什么？
+答：margin-right CSS 属性设置元素右侧的外边距区域。正值使其远离相邻元素，负值使其更加靠近。
+
+问：CSS 的 margin-top 属性控制什么？
+答：margin-top CSS 属性用于设置元素的顶部外边距外边距区域。正值使它离相邻元素更远，而负值使它更靠近相邻元素。
+
+问：CSS 的 outline 属性控制什么？
+答：CSS 的 outline 属性是在一条声明中设置多个轮廓属性的简写属性 ，例如 outline-style, outline-width 和 outline-color。
+
+问：CSS 的 outline-color 属性控制什么？
+答：outline-color CSS 属性 被用于设置一个元素轮廓的颜色。
+
+问：CSS 的 outline-offset 属性控制什么？
+答：CSS 属性 outline-offset 设置轮廓与元素边缘或边框之间的间距。
+
+问：CSS 的 outline-style 属性控制什么？
+答：outline-style CSS 属性被用于设置一个元素轮廓的样式。
+
+问：CSS 的 outline-width 属性控制什么？
+答：CSS 属性 outline-width 设置元素轮廓的粗细。轮廓是绘制在元素周围的线，位于 border 之外。
+
+问：CSS 的 padding 属性控制什么？
+答：padding CSS 简写属性一次性设置元素所有四条边的内边距区域。
+
+问：CSS 的 padding-block 属性控制什么？
+答：CSS 简写属性 padding-block 定义了元素的逻辑块首和块末内边距，并根据元素的书写模式、行内方向和文本朝向对应至实体内边距。
+
+问：CSS 的 padding-block-end 属性控制什么？
+答：CSS 属性 padding-block-end 定义了元素的逻辑块末内边距，并根据元素的书写模式、行内方向和文本朝向对应至实体内边距。
+
+问：CSS 的 padding-block-start 属性控制什么？
+答：CSS 属性 padding-block-start 定义了元素的逻辑块首内边距，并根据元素的书写模式、行内方向和文本朝向对应至实体内边距。
+
+问：CSS 的 padding-bottom 属性控制什么？
+答：padding-bottom CSS 属性设置了元素底部内边距区域的高度。
+
+问：CSS 的 padding-inline 属性控制什么？
+答：CSS 简写属性 padding-inline 定义了元素的逻辑行首和行末内边距，并根据元素的书写模式、行内方向和文本朝向对应至实体内边距。
+
+问：CSS 的 padding-inline-end 属性控制什么？
+答：CSS 属性 padding-inline-end 定义了元素的逻辑行末内边距，并根据元素的书写模式、行内方向和文本朝向对应至实体内边距。
+
+问：CSS 的 padding-inline-start 属性控制什么？
+答：CSS 属性 padding-inline-start 定义了元素的逻辑行首内边距，并根据元素的书写模式、行内方向和文本朝向对应至实体内边距。
+
+问：CSS 的 padding-left 属性控制什么？
+答：padding-left CSS 属性设置了元素左侧内边距区域的宽度。
+
+问：CSS 的 padding-right 属性控制什么？
+答：padding-right CSS 属性设置了元素右侧内边距区域的宽度。
+
+问：CSS 的 padding-top 属性控制什么？
+答：padding-top CSS 属性设置了元素顶部内边距区域的高度。
+
+问：CSS 的 scroll-margin 属性控制什么？
+答：简写属性 scroll-margin 同时设置元素的所有滚动外边距，其赋值方式较为类似 margin 属性为元素外边距赋值的方式。
+
+问：CSS 的 scroll-margin-block 属性控制什么？
+答：简写属性 scroll-margin-block 设置了元素的块向滚动外边距。
+
+问：CSS 的 scroll-margin-block-end 属性控制什么？
+答：scroll-margin-block-end 属性定义了滚动吸附区域在的块末外边距，此区域用于将此盒吸附至滚动口。滚动吸附区域的确定方法为：取变换后的边框盒，求其矩形包围盒（与滚动容器的坐标空间中的轴对齐），再加上指定的外边距。
+
+问：CSS 的 scroll-margin-block-start 属性控制什么？
+答：scroll-margin-block-start 属性定义了滚动吸附区域在的块首外边距，此区域用于将此盒吸附至滚动口。滚动吸附区域的确定方法为：取变换后的边框盒，求其矩形包围盒（与滚动容器的坐标空间中的轴对齐），再加上指定的外边距。
+
+问：CSS 的 scroll-margin-bottom 属性控制什么？
+答：scroll-margin-bottom 属性定义了滚动吸附区域的下外边距，此区域用于将此盒吸附至滚动口。滚动吸附区域的确定方法为：取变换后的边框盒，求其矩形包围盒（与滚动容器的坐标空间中的轴对齐），再加上指定的外边距。
+
+问：CSS 的 scroll-margin-inline 属性控制什么？
+答：简写属性 scroll-margin-inline 设置了元素的行向滚动外边距。
+
+问：CSS 的 scroll-margin-inline-end 属性控制什么？
+答：scroll-margin-inline-end 属性定义了滚动吸附区域的行末外边距，此区域用于将此盒吸附至滚动口。滚动吸附区域的确定方法为：取变换后的边框盒，求其矩形包围盒（与滚动容器的坐标空间中的轴对齐），再加上指定的外边距。
+
+问：CSS 的 scroll-margin-inline-start 属性控制什么？
+答：scroll-margin-inline-start 属性定义了滚动吸附区域的行首外边距，此区域用于将此盒吸附至滚动口。滚动吸附区域的确定方法为：取变换后的边框盒，求其矩形包围盒（与滚动容器的坐标空间中的轴对齐），再加上指定的外边距。
+
+问：CSS 的 scroll-margin-left 属性控制什么？
+答：scroll-margin-left 属性定义了滚动吸附区域的左外边距，此区域用于将此盒吸附至滚动口。滚动吸附区域的确定方法为：取变换后的边框盒，求其矩形包围盒（与滚动容器的坐标空间中的轴对齐），再加上指定的外边距。
+
+问：CSS 的 scroll-margin-right 属性控制什么？
+答：scroll-margin-right 属性定义了滚动吸附区域的右外边距，此区域用于将此盒吸附至滚动口。滚动吸附区域的确定方法为：取变换后的边框盒，求其矩形包围盒（与滚动容器的坐标空间中的轴对齐），再加上指定的外边距。
+
+问：CSS 的 scroll-margin-top 属性控制什么？
+答：scroll-margin-top 属性定义了滚动吸附区域的上外边距，此区域用于将此盒吸附至滚动口。滚动吸附区域的确定方法为：取变换后的边框盒，求其矩形包围盒（与滚动容器的坐标空间中的轴对齐），再加上指定的外边距。
+
+问：CSS 的 scroll-padding 属性控制什么？
+答：简写属性 scroll-padding 同时设置元素的所有滚动内边距，其赋值方式较为类似 padding 属性为元素内边距赋值的方式。
+
+问：CSS 的 scroll-padding-block 属性控制什么？
+答：简写属性 scroll-padding-block 设置了元素的块向滚动内边距。
+
+问：CSS 的 scroll-padding-block-end 属性控制什么？
+答：scroll-padding-block-end 属性定义了滚动口的最优视区——用于在用户视野中放置内容的目标区域——的块末内边距。作者由此得以排除滚动口被其他内容（如固定定位的工具栏或侧边栏）所遮挡的区域，或在目标元素与滚动口的边之间留出更多余地。
+
+问：CSS 的 scroll-padding-block-start 属性控制什么？
+答：scroll-padding-block-start 属性定义了滚动口的最优视区——用于在用户视野中放置内容的目标区域——的块首内边距。作者由此得以排除滚动口被其他内容（如固定定位的工具栏或侧边栏）所遮挡的区域，或在目标元素与滚动口的边之间留出更多余地。
+
+问：CSS 的 scroll-padding-bottom 属性控制什么？
+答：scroll-padding-bottom 属性定义了滚动口的最优视区——用于在用户视野中放置内容的目标区域——的下内边距。作者由此得以排除滚动口被其他内容（如固定定位的工具栏或侧边栏）所遮挡的区域，或在目标元素与滚动口的边之间留出更多余地。
+
+问：CSS 的 scroll-padding-inline 属性控制什么？
+答：简写属性 scroll-padding-inline 设置了元素的行向滚动内边距。
+
+问：CSS 的 scroll-padding-inline-end 属性控制什么？
+答：scroll-padding-inline-end 属性定义了滚动口的最优视区——用于在用户视野中放置内容的目标区域——的行末内边距。作者由此得以排除滚动口被其他内容（如固定定位的工具栏或侧边栏）所遮挡的区域，或在目标元素与滚动口的边之间留出更多余地。
+
+问：CSS 的 scroll-padding-inline-start 属性控制什么？
+答：scroll-padding-inline-start 属性定义了滚动口的最优视区——用于在用户视野中放置内容的目标区域——的行首内边距。作者由此得以排除滚动口被其他内容（如固定定位的工具栏或侧边栏）所遮挡的区域，或在目标元素与滚动口的边之间留出更多余地。
+
+问：CSS 的 scroll-padding-left 属性控制什么？
+答：scroll-padding-left 属性定义了滚动口的最优视区——用于在用户视野中放置内容的目标区域——的左内边距。作者由此得以排除滚动口被其他内容（如固定定位的工具栏或侧边栏）所遮挡的区域，或在目标元素与滚动口的边之间留出更多余地。
+
+问：CSS 的 scroll-padding-right 属性控制什么？
+答：scroll-padding-right 属性定义了滚动口的最优视区——用于在用户视野中放置内容的目标区域——的右内边距。作者由此得以排除滚动口被其他内容（如固定定位的工具栏或侧边栏）所遮挡的区域，或在目标元素与滚动口的边之间留出更多余地。
+
+问：CSS 的 scroll-padding-top 属性控制什么？
+答：scroll-padding-top 属性定义了滚动口的最优视区——用于在用户视野中放置内容的目标区域——的上内边距。作者由此得以排除滚动口被其他内容（如固定定位的工具栏或侧边栏）所遮挡的区域，或在目标元素与滚动口的边之间留出更多余地。

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# 环境与密钥
+.env
+
+# 上传文件与数据库
+backend/uploads/*
+!backend/uploads/.gitkeep
+*.sqlite3
+
+# 前端
+node_modules/
+dist/
+.vite/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+*.tsbuildinfo
+.gitkeep
+.env.*
+!.env.example
+*.log
+.coverage
+test-results/
+playwright-report/

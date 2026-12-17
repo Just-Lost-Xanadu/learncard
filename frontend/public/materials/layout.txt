@@ -1,0 +1,269 @@
+问：CSS 的 align-content 属性控制什么？
+答：CSS 的 align-content 属性设置了浏览器如何沿着弹性盒子布局的纵轴和网格布局的主轴在内容项之间和周围分配空间。
+
+问：CSS 的 align-items 属性控制什么？
+答：CSS align-items 属性设置了所有直接子元素的 align-self 值作为一个组。在 Flexbox 中，它控制子元素在交叉轴上的对齐。在 Grid 布局中，它控制了子元素在其网格区域内的块向轴上的对齐。
+
+问：CSS 的 align-self 属性控制什么？
+答：CSS 属性 align-self 会对齐当前 grid 或 flex 行中的元素，并覆盖已有的 align-items 的值。In Grid, it aligns the item inside the grid area. 在 Flexbox 中，会按照 cross axis（当前 flex 元素排列方向的垂直方向）进行排列。
+
+问：CSS 的 all 属性控制什么？
+答：CSS 简写属性 all 将除了 unicode-bidi、direction 与 CSS 自定义属性之外的所有属性重设。它可以将属性设置为初始值或继承值，也可以设置为其他层叠层或样式表来源中指定的值。
+
+问：CSS 的 anchor-name 属性控制什么？
+答：anchor-name CSS 属性可以为元素指定一个或多个用于标识的锚点名称，从而将其定义为锚点元素。每个名称都可以作为定位元素 position-anchor 属性的值，以将该元素与锚点关联起来。
+
+问：CSS 的 anchor-scope 属性控制什么？
+答：anchor-scope CSS 属性可以将定位元素与锚点元素建立关联的作用域限制在特定子树中。
+
+问：CSS 的 aspect-ratio 属性控制什么？
+答：CSS 属性 aspect-ratio 为盒子规定了首选纵横比，这个纵横比可以用于计算 auto 尺寸以及其他布局函数。
+
+问：CSS 的 block-size 属性控制什么？
+答：CSS 属性 block-size 根据元素的书写模式定义了元素块的横向或纵向尺寸。根据 writing-mode 的值，此属性对应于 width 或 height 属性。若为纵向书写模式，则 block-size 的值对应于元素的宽度；否则对应于元素的高度。与此相关的属性为 inline-size，此属性定义了元素另一方向的尺度。
+
+问：CSS 的 bottom 属性控制什么？
+答：bottom样式属性定义了定位元素下外边距边界与其包含块下边界之间的偏移，非定位元素设置此属性无效。
+
+问：CSS 的 box-sizing 属性控制什么？
+答：CSS 中的 box-sizing 属性定义了 user agent 应该如何计算一个元素的总宽度和总高度。
+
+问：CSS 的 break-after 属性控制什么？
+答：break-after CSS 属性描述在生成的盒子之后的页面，列或区域中断行为（换句话说，如何以及是否中断）。如果没有生成的盒子，则该属性将被忽略。
+
+问：CSS 的 break-inside 属性控制什么？
+答：break-inside CSS 属性设置生成的盒子内部的页面、栏或区域应有的中断行为。如果没有生成盒子，则该属性将被忽略。
+
+问：CSS 的 caption-side 属性控制什么？
+答：CSS 中 caption-side 属性会将表格的标题（<caption>）放到规定的位置。但是具体显示的位置与表格的 writing-mode 属性值有关。
+
+问：CSS 的 column-count 属性控制什么？
+答：column-count CSS 属性将一个元素的内容分成指定数量的列。
+
+问：CSS 的 column-fill 属性控制什么？
+答：column-fill CSS 属性可控制元素内容分成列时的平衡方式。
+
+问：CSS 的 column-gap 属性控制什么？
+答：CSS column-gap 属性用来设置元素列之间的间隔（gutter）大小。
+
+问：CSS 的 column-rule 属性控制什么？
+答：CSS column-rule 简写属性可以在多列布局中设定分割线的宽度、样式和颜色。
+
+问：CSS 的 column-rule-color 属性控制什么？
+答：column-rule-color CSS 属性设置在多列布局中列与列之间绘制的线的颜色。
+
+问：CSS 的 column-rule-style 属性控制什么？
+答：column-rule-style CSS 属性设置多列布局中列之间绘制的线条的样式。
+
+问：CSS 的 column-rule-width 属性控制什么？
+答：column-rule-width CSS 属性设置多列布局中列之间绘制的线条的宽度。
+
+问：CSS 的 column-span 属性控制什么？
+答：CSS 属性 column-span 的值被设置为 all 时，可以让一个元素跨越所有的列。
+
+问：CSS 的 column-width 属性控制什么？
+答：column-width CSS 属性用于设置多列布局中的理想列宽。容器会被尽可能多的列填充，其中，列的宽度不小于 column-width 值。如果容器的宽度比指定的值小，那么单列的宽度比会声明的列宽小。
+
+问：CSS 的 columns 属性控制什么？
+答：CSS 属性 columns 用来设置元素的列宽和列数。
+
+问：CSS 的 contain 属性控制什么？
+答：CSS 属性 contain 标示了元素及其内容尽可能独立于文档树的其余部分。局限使 DOM 的一部分得以被隔离，且通过将布局、样式、绘制、尺寸或其任意组合的计算限制于 DOM 子树而非整个页面使性能受益。局限也可用于限制 CSS 计数器和引号的作用域。
+
+问：CSS 的 contain-intrinsic-block-size 属性控制什么？
+答：CSS 逻辑属性 contain-intrinsic-block-size 定义了元素受尺寸局限时浏览器用于布局的元素块向尺寸。块向尺寸为元素在垂直于行内文本流的方向上的尺寸。在如标准英文等横向书写模式（writing-mode）中，块向尺寸为纵向尺度（高度）；在纵向书写模式中，块向尺寸为横向尺度。
+
+问：CSS 的 contain-intrinsic-height 属性控制什么？
+答：CSS 属性 contain-intrinsic-length 定义了元素受尺寸局限时浏览器用于布局的元素高度。
+
+问：CSS 的 contain-intrinsic-inline-size 属性控制什么？
+答：CSS 逻辑属性 contain-intrinsic-inline-size 定义了元素受尺寸局限时浏览器用于布局的元素行向尺寸。行向尺寸为元素在平行于行内文本流的方向上的尺寸。在如标准英文等横向书写模式中，行向尺寸为横向尺度（宽度）；在纵向书写模式中，行向尺寸为纵向尺度。
+
+问：CSS 的 contain-intrinsic-size 属性控制什么？
+答：CSS 简写属性 contain-intrinsic-size 定义了元素受尺寸局限时浏览器用于布局的元素尺寸。
+
+问：CSS 的 contain-intrinsic-width 属性控制什么？
+答：CSS 属性 contain-intrinsic-width 定义了元素受尺寸局限时浏览器用于布局的元素宽度。
+
+问：CSS 的 corner-block-end-shape 属性控制什么？
+答：corner-block-end-shape CSS 属性用于指定盒子块末边上两个边角在 border-radius 区域内的边角形状。
+
+问：CSS 的 corner-top-right-shape 属性控制什么？
+答：CSS 属性 corner-top-right-shape 用于指定盒子右上角在 border-radius 区域内的形状。
+
+问：CSS 的 display 属性控制什么？
+答：CSS display 属性设置元素是否被视为块级或行级盒子以及用于子元素的布局，例如流式布局、网格布局或弹性布局。形式上，display 属性设置元素的内部和外部的显示类型。外部类型设置元素参与流式布局；内部类型设置子元素的布局。一些 display 值在它们自己的单独规范中完整定义；例如，在 CSS 弹性盒模型的规范中，定义了声明 display: flex 时会发生的细节。
+
+问：CSS 的 empty-cells 属性控制什么？
+答：CSS 中 empty-cells 属性定义了用户端 user agent 应该怎么来渲染表格 <table> 中没有可见内容的单元格的边框和背景。
+
+问：CSS 的 flex-basis 属性控制什么？
+答：CSS 属性 flex-basis 指定了 flex 元素在主轴方向上的初始大小。如果不使用 box-sizing 改变盒模型的话，那么这个属性就决定了 flex 元素的内容盒（content-box）的尺寸。
+
+问：CSS 的 flex-direction 属性控制什么？
+答：CSS flex-direction 属性指定了内部元素是如何在弹性容器中布局的，定义了主轴的方向（正方向或反方向）。
+
+问：CSS 的 flex-flow 属性控制什么？
+答：CSS flex-flow 属性是 flex-direction 和 flex-wrap 的简写。
+
+问：CSS 的 flex-grow 属性控制什么？
+答：CSS 属性 flex-grow CSS 设置 flex 项 主尺寸 的 flex 增长系数。
+
+问：CSS 的 flex-shrink 属性控制什么？
+答：flex-shrink CSS 属性设置弹性项目的弹性收缩因子。如果所有弹性项目的总尺寸大于弹性容器，则弹性项目可以收缩以适应容器，收缩幅度由其 flex-shrink 值决定。每条弹性行的负可用空间会分配给该行中 flex-shrink 值大于 0 的弹性项目。
+
+问：CSS 的 flex-wrap 属性控制什么？
+答：CSS 的 flex-wrap 属性指定 flex 元素单行显示还是多行显示。如果允许换行，这个属性允许你控制行的堆叠方向。
+
+问：CSS 的 forced-color-adjust 属性控制什么？
+答：forced-color-adjust CSS 属性允许用户将某些元素从强制颜色模式中移除，这些值的控制权将交还给 CSS。
+
+问：CSS 的 gap 属性控制什么？
+答：CSS gap 简写属性用于设置行与列之间的间隙（网格间距）。规范的早期版本将该属性命名为 grid-gap，且为了保持与旧网站的兼容性，浏览器仍然会接受 grid-gap 作为 gap 的别名。
+
+问：CSS 的 grid 属性控制什么？
+答：grid 是一个 CSS 简写属性，可以用来设置以下属性： 显式网格属性 grid-template-rows、grid-template-columns 和 grid-template-areas， 隐式网格属性 grid-auto-rows、grid-auto-columns 和 grid-auto-flow， 间距属性 grid-column-gap 和 grid-row-gap。
+
+问：CSS 的 grid-area 属性控制什么？
+答：CSS 属性 grid-area 是一种对于 grid-row-start、grid-column-start、grid-row-end 和 grid-column-end 的简写，通过基线（line），跨度（span）或没有（自动）的网格放置在 grid row 中指定一个网格项的大小和位置，继而确定 grid area 的边界。
+
+问：CSS 的 grid-auto-columns 属性控制什么？
+答：CSS 属性 grid-auto-columns 指定了隐式创建的网格纵向轨道（track）的宽度。
+
+问：CSS 的 grid-auto-flow 属性控制什么？
+答：grid-auto-flow 属性控制着自动布局算法怎样运作，精确指定在网格中被自动布局的元素怎样排列。
+
+问：CSS 的 grid-auto-rows 属性控制什么？
+答：CSS 属性 grid-auto-rows 用于指定隐式创建的行轨道大小。
+
+问：CSS 的 grid-row 属性控制什么？
+答：grid-row 属性是一种 grid-row-start 和 grid-row-end 的缩写（shorthand）形式，它定义了网格单元与网格行（row）相关的尺寸和位置，可以通过在网格布局中的基线（line）、跨度（span），或者什么也不做（自动），从而指定网格区域的行起始与行结束。
+
+问：CSS 的 grid-template 属性控制什么？
+答：grid-template，CSS 属性简写，用以定义网格中行、列与分区。
+
+问：CSS 的 grid-template-areas 属性控制什么？
+答：grid-template-areas CSS 属性是网格区域 grid areas 在 CSS 中的特定命名。
+
+问：CSS 的 grid-template-columns 属性控制什么？
+答：grid-template-columns 该属性是基于网格列的维度，去定义网格线的名称和网格轨道的尺寸大小。
+
+问：CSS 的 inline-size 属性控制什么？
+答：CSS 属性 inline-size 根据元素的书写模式定义了元素区块的横向或纵向尺寸。根据 writing-mode 的值，此属性对应于 width 或 height 属性。若为纵向书写模式，则 inline-size 的值对应于元素的高度；否则对应于元素的宽度。与此相关的属性为 block-size，此属性定义了元素另一方向的尺度。
+
+问：CSS 的 inset 属性控制什么？
+答：CSS 属性 inset 是一个对应于 top、right、bottom 和 left 属性的简写属性。它的多值语法与 margin 简写属性相同。inset 属性（包括 inset）对非定位元素无效。
+
+问：CSS 的 inset-block 属性控制什么？
+答：CSS 属性 inset-block 定义了元素的逻辑块首和块末偏移，并根据元素的书写模式、行内方向和文本朝向对应至实体偏移。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 top 和 bottom，或者 right 和 left 属性。
+
+问：CSS 的 inset-block-end 属性控制什么？
+答：CSS 属性 inset-block-end 定义了元素的逻辑块末偏移，并根据元素的书写模式、行内方向和文本朝向对应至实体偏移。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 top、right、bottom 或 left 属性。
+
+问：CSS 的 inset-block-start 属性控制什么？
+答：CSS 属性 inset-block-start 定义了元素的块首偏移，并根据元素的书写模式、行内方向和文本朝向对应至实体偏移。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 top、right、bottom 或 left 属性。
+
+问：CSS 的 inset-inline 属性控制什么？
+答：CSS 属性 inset-inline 定义了元素的逻辑行首和行末偏移，并根据元素的书写模式、行内方向和文本朝向对应至实体偏移。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 top 和 bottom，或者 right 和 left 属性。
+
+问：CSS 的 inset-inline-end 属性控制什么？
+答：CSS 属性 inset-inline-end 定义了元素的逻辑行末偏移，并根据元素的书写模式、行内方向和文本朝向对应至实体偏移。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 top、right、bottom 或 left 属性。
+
+问：CSS 的 inset-inline-start 属性控制什么？
+答：CSS 属性 inset-inline-start 定义了元素的逻辑行首偏移，并根据元素的书写模式、行内方向和文本朝向对应至实体偏移。根据 writing-mode、direction 和 text-orientation 所定义的值，此属性对应于 top、right、bottom 或 left 属性。
+
+问：CSS 的 isolation 属性控制什么？
+答：isolation CSS 属性决定了元素是否必须创建一个新的层叠上下文。
+
+问：CSS 的 justify-content 属性控制什么？
+答：CSS justify-content 属性定义浏览器如何沿着弹性容器的主轴和网格容器的行向轴分配内容元素之间和周围的空间。
+
+问：CSS 的 justify-items 属性控制什么？
+答：CSS 的 justify-items 属性为所有盒中的项目定义了默认的 justify-self ，可以使这些项目以默认方式沿适当轴线对齐到每个盒子。
+
+问：CSS 的 justify-self 属性控制什么？
+答：CSS justify-self 属性设置单个盒子在其布局容器适当轴中的对齐方式。
+
+问：CSS 的 left 属性控制什么？
+答：CSS left属性定义了定位元素的左外边距边界与其包含块左边界之间的偏移，非定位元素设置此属性无效。
+
+问：CSS 的 marker-end 属性控制什么？
+答：CSS 属性 marker-end 用于指定绘制在元素路径最后一个顶点（即结束顶点）上的标记。该标记必须通过 SVG marker 元素定义，并且只能使用 <url> 值来引用。CSS 属性的取值会覆盖 SVG 中 marker-end 属性的任何值。对于许多支持标记的形状来说，第一个和最后一个顶点是同一个点，例如 rect 的左上角。在这种形状中，如果同时定义了起始标记和结束标记，那么在该点会绘制两个标记，尽管它们的朝向可能并不相同。
+
+问：CSS 的 marker-mid 属性控制什么？
+答：CSS 属性 marker-mid 用于指定绘制在元素路径中间顶点上的标记，也就是位于起始顶点和结束顶点之间的每个顶点。该标记必须使用 SVG 的 marker 元素进行定义，并且只能通过 <url> 类型的值进行引用。此 CSS 属性的取值会覆盖 SVG 中 marker-mid 属性的任何值。每个标记的指向方向被定义为：前一个路径片段结束方向与后一个路径片段开始方向之间的中间方向。可以理解为由这两段路径方向所定义的向量的叉积。
+
+问：CSS 的 max-height 属性控制什么？
+答：CSS 属性 max-height 设置元素的最大高度。它防止 height 属性的应用值大于 max-height 指定的值。
+
+问：CSS 的 max-inline-size 属性控制什么？
+答：CSS 属性 max-inline-size 根据元素的书写模式定义了元素区块的横向或纵向最大尺寸。根据 writing-mode 的值，此属性对应于 max-width 或 max-height 属性。若为纵向书写模式，则 max-inline-size 的值对应于元素的最大高度；否则对应于元素的最大宽度。与此相关的属性为 max-block-size，此属性定义了元素另一方向的尺度。
+
+问：CSS 的 max-width 属性控制什么？
+答：max-width CSS 属性设置元素的最大宽度。它可防止 width 属性的应用值大于 max-width 指定的值。
+
+问：CSS 的 min-block-size 属性控制什么？
+答：CSS 属性 min-block-size 根据元素的书写模式定义了元素区块的横向或纵向最小尺寸。根据 writing-mode 的值，此属性对应于 min-width 或 min-height 属性。若为纵向书写模式，则 min-block-size 的值对应于元素的最小宽度；否则对应于元素的最小高度。与此相关的属性为 min-inline-size，此属性定义了元素另一方向的尺度。
+
+问：CSS 的 min-height 属性控制什么？
+答：CSS 属性 min-height 能够设置元素的最小高度。这样能够防止 height 属性的应用值小于 min-height 的值。
+
+问：CSS 的 min-inline-size 属性控制什么？
+答：CSS 属性 min-inline-size 根据元素的书写模式定义了元素区块的横向或纵向最小尺寸。根据 writing-mode 的值，此属性对应于 min-width 或 min-height 属性。
+
+问：CSS 的 order 属性控制什么？
+答：CSS 属性 order 用于设置弹性或网格容器中项的布局顺序。容器中的项按 order 值升序排列，然后按它们的源代码顺序排列。未明确指定 order 值的项会被赋予默认值 0。
+
+问：CSS 的 orphans 属性控制什么？
+答：CSS 属性 orphans 用于设置区块容器中，在页面、区域或列的底部必须显示的最少行数。在排版学中，孤行指的是段落的第一行单独出现在页面底部（段落的其余部分延续到下一页）。
+
+问：CSS 的 overflow 属性控制什么？
+答：overflow 是 CSS 的简写属性，其设置了元素溢出时所需的行为——即当元素的内容太大而无法适应它的区块格式化上下文时。
+
+问：CSS 的 overflow-anchor 属性控制什么？
+答：overflow-anchor CSS 属性提供一种退出浏览器滚动锚定行为的方法，该行为会调整滚动位置以最大程度地减少内容偏移。默认情况下，在任何支持滚动锚定行为的浏览器中都将其启用。因此，仅当你在文档或文档的一部分中遇到滚动锚定问题并且需要关闭行为时，才通常需要更改此属性的值。
+
+问：CSS 的 overflow-block 属性控制什么？
+答：CSS 属性 overflow-block 设置了当内容溢出盒的块首和块末侧时所显示的内容。可以不显示，或者显示滚动条或溢出内容。
+
+问：CSS 的 overflow-clip-margin 属性控制什么？
+答：CSS 属性 overflow-clip-margin 用于确定当元素设置了 overflow: clip 时，其内容在被裁剪前可以绘制到边界之外的距离。由该属性定义的边界称为盒子的溢出裁剪边缘。
+
+问：CSS 的 overflow-inline 属性控制什么？
+答：CSS 属性 overflow-inline 设置了当内容溢出盒的行首和行末侧时所显示的内容。可以不显示，或者显示滚动条或溢出内容。
+
+问：CSS 的 overflow-x 属性控制什么？
+答：CSS 属性 overflow-x 设置当内容溢出块级元素的左右两侧时所显示的内容。可以不显示，或显示滚动条，或显示溢出内容。也可以使用 overflow 简写属性来设置该属性。
+
+问：CSS 的 overflow-y 属性控制什么？
+答：CSS 属性 overflow-y 设置当内容溢出块级元素的上下两侧时所显示的内容。可以不显示，或显示滚动条，或显示溢出内容。也可以使用 overflow 简写属性来设置该属性。
+
+问：CSS 的 place-content 属性控制什么？
+答：place-content 属性是align-content 和 justify-content的简写。使用这两个属性的值可以用于任何的布局情况。
+
+问：CSS 的 place-items 属性控制什么？
+答：CSS 中的 place-items 是一个简写属性 ，它允许你在相关的布局（如网格或弹性盒子）中可以同时沿着块级和内联方向对齐元素（例如：align-items 和 justify-items 属性）。如果未提供第二个值，则第一个值作为第二个值的默认值。
+
+问：CSS 的 position 属性控制什么？
+答：position CSS 属性用于指定一个元素在文档中的定位方式。top、right、bottom、left 物理属性和 inset-block-start、inset-block-end、inset-inline-start、inset-inline-end 流相对逻辑属性则可用于决定定位元素的最终位置。
+
+问：CSS 的 right 属性控制什么？
+答：right CSS 属性定义了定位元素的右外边距边界与其包含块右边界之间的偏移，非定位元素设置此属性无效。
+
+问：CSS 的 row-gap 属性控制什么？
+答：row-gap 该 CSS 属性用来设置行元素之间的间隙（gutter）大小。规范的早期版本将此属性命名为 grid-row-gap，为了保持与旧网站的兼容性，浏览器仍然会将 grid-row-gap 视为 row-gap 的别名。
+
+问：CSS 的 table-layout 属性控制什么？
+答：table-layout CSS 属性定义了用于布局<table>的单元格、行和列的算法。
+
+问：CSS 的 top 属性控制什么？
+答：topCSS 属性定义了定位元素的上外边距边界与其包含块上边界之间的偏移，非定位元素设置此属性无效。
+
+问：CSS 的 widows 属性控制什么？
+答：CSS 属性 widows 可以用来设置一个块级容器在新的分页，区域或者列的顶部需要结合在一起的最小行数。
+
+问：CSS 的 width 属性控制什么？
+答：width 属性用于设置元素的宽度。width 默认设置内容区域的宽度，但如果 box-sizing 属性被设置为 border-box，就转而设置边框区域的宽度。
+
+问：CSS 的 z-index 属性控制什么？
+答：CSS z-index 属性设置定位元素及其后代元素或 flex 项目的 Z 轴顺序。z-index 较大的重叠元素会覆盖较小的元素。
