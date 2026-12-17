@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import VirtualPane, { type PaneHandle } from "../components/VirtualPane";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Checkbox, Button, Empty, Input, Modal, Popconfirm, Segmented, Spin, message } from "antd";
 import { StarFilled, StarOutlined, ArrowLeftOutlined, DeleteOutlined, DownOutlined, EditOutlined, PlusOutlined, SearchOutlined, UpOutlined } from "@ant-design/icons";
@@ -7,7 +8,7 @@ import { client, errMsg, type CardItem, type DocumentItem } from "../api/client"
 interface ChunkItem { id: number; idx: number; content: string; is_table: boolean }
 interface Draft { id?: number; chunk: number; question: string; answer: string }
 
-function Passage({ text, term }: { text: string; term: string }) {
+const Passage = memo(function Passage({ text, term }: { text: string; term: string }) {
   const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = term ? new RegExp(`(${escaped})`, "ig") : null;
   return <>{text.split("\n").map((line, i) => {
@@ -17,7 +18,7 @@ function Passage({ text, term }: { text: string; term: string }) {
       {i > 0 && "\n"}{pattern ? value.split(pattern).map((part, j) => j % 2 ? <mark key={j}>{part}</mark> : part) : value}
     </span>;
   })}</>;
-}
+});
 
 export default function Workbench() {
   const { id } = useParams();
@@ -36,12 +37,13 @@ export default function Workbench() {
   const [size, setSize] = useState(16);
   const [query, setQuery] = useState("");
   const [selection, setSelection] = useState<{chunk:number; text:string}>();
-  const source = useRef<HTMLDivElement>(null);
-  const stack = useRef<HTMLDivElement>(null);
+  const source = useRef<PaneHandle>(null);
+  const stack = useRef<PaneHandle>(null);
   const opening = useRef(false);
   const numbers = useMemo(() => new Map(chunks.map(c => [c.id, c.idx + 1])), [chunks]);
   const visible = useMemo(() => cards.filter(c => c.kind === kind), [cards, kind]);
   const term = query.trim();
+
   const results = useMemo(() => term ? chunks.filter(c => c.content.toLowerCase().includes(term.toLowerCase())) : [], [term, chunks]);
 
   useEffect(() => {
@@ -66,28 +68,24 @@ export default function Workbench() {
   useEffect(() => {
     if (loading || !activeChunk) return;
     if (opening.current) {
-      scroll(source.current, activeChunk);
-      scroll(stack.current, activeCard);
+      source.current?.jump(activeChunk);
+      if (activeCard) stack.current?.jump(activeCard);
       opening.current = false;
     }
     client.put(base + "/position", {chunk_id:activeChunk}).catch(() => message.warning("阅读位置未保存"));
   }, [base, loading, activeChunk]);
 
-  function scroll(parent: HTMLElement | null, key?: number) {
-    const child = parent?.querySelector<HTMLElement>(`[data-id="${key}"]`);
-    if (parent && child) parent.scrollTop += child.getBoundingClientRect().top - parent.getBoundingClientRect().top - 10;
-  }
   function focusChunk(chunk: number, jump = false) {
     const linked = visible.find(c => c.source_chunk_id === chunk);
     setChunk(chunk); setCard(linked?.id);
-    if (jump) scroll(source.current, chunk);
-    scroll(stack.current, linked?.id);
+    if (jump) source.current?.jump(chunk);
+    if (linked) stack.current?.jump(linked.id);
   }
   function focusCard(card: CardItem) {
     setCard(card.id);
     if (card.source_chunk_id) {
       setChunk(card.source_chunk_id);
-      scroll(source.current, card.source_chunk_id);
+      source.current?.jump(card.source_chunk_id);
     }
   }
   function find(delta: number) {
@@ -116,7 +114,7 @@ export default function Workbench() {
       } else {
         const {data} = await client.post<CardItem>(base + "/cards", {...payload, chunk_id:draft.chunk});
         setCards(old => [...old, data]); setKind("qa"); focusCard(data);
-        requestAnimationFrame(() => scroll(stack.current, data.id));
+        requestAnimationFrame(() => stack.current?.jump(data.id));
       }
       setDraft(undefined); setSelection(undefined); message.success("已保存");
     } catch (error) { message.error(errMsg(error)); }
@@ -192,19 +190,19 @@ export default function Workbench() {
             </> : <Button title="切换字号" onClick={() => setSize(size === 20 ? 14 : size + 2)}>Aa {size}</Button>}
           </div>
         </div>
-        <div ref={source} className="pane" onMouseUp={selectText} onTouchEnd={selectText} style={{fontSize:size}}>
-          {chunks.map(c => <div key={c.id} data-id={c.id} className={`passage ${activeChunk === c.id ? "active" : ""}`}
+        <VirtualPane paneRef={source} items={chunks} estimate={320} fontSize={size} onSelectText={selectText}>
+          {c => <div key={c.id} data-id={c.id} className={`passage ${activeChunk === c.id ? "active" : ""}`}
             onClick={() => { if (!window.getSelection()?.toString()) {setSelection(undefined); focusChunk(c.id);} }}>
             <button className="anchor" onClick={() => focusChunk(c.id)}>第 {c.idx + 1} 段 {c.is_table && " · 含表格"}</button>
             <div><Passage text={c.content} term={term} /></div>
-          </div>)}
-        </div>
+          </div>}
+        </VirtualPane>
       </section>
       <section className="panel">
         <div className="row panel-head">
           <Segmented value={kind} onChange={v => {
             setKind(v); const match = cards.find(c => c.kind === v && c.source_chunk_id === activeChunk);
-            setCard(match?.id); requestAnimationFrame(() => scroll(stack.current, match?.id));
+            setCard(match?.id); if (match) requestAnimationFrame(() => stack.current?.jump(match.id));
           }} options={[{label:`卡片 ${qa}`, value:"qa"}, ...(cards.length > qa ? [{label:`结构 ${cards.length - qa}`, value:"outline"}] : [])]} />
           {kind === "outline" ? <Button onClick={download}>导出大纲</Button> :
             <Button type="primary" icon={<PlusOutlined />} disabled={!activeChunk} onClick={() => {
@@ -213,10 +211,10 @@ export default function Workbench() {
                 chunks.find(c => c.id === activeChunk)?.content.slice(0, 10000) || ""});
             }}>{selection?.chunk === activeChunk ? "选文制卡" : "段落制卡"}</Button>}
         </div>
-        <div className="pane stack" ref={stack}>
-          {!visible.some(c => c.source_chunk_id === activeChunk) && <div className="notice">当前段落暂无关联条目。选中原文后可手动制卡。</div>}
-          {!visible.length && <Empty description="还没有卡片，可从原文选择重点" />}
-          {visible.map(c => <article key={c.id} data-id={c.id}
+        {!visible.some(c => c.source_chunk_id === activeChunk) && <div className="notice">当前段落暂无关联条目。选中原文后可手动制卡。</div>}
+        {!visible.length && <Empty description="还没有卡片，可从原文选择重点" />}
+        <VirtualPane paneRef={stack} items={visible} estimate={180} className="stack">
+          {c => <article key={c.id} data-id={c.id}
             className={`note ${activeCard === c.id ? "active" : ""}`}>
             {c.kind === "qa" && <div className="row note-actions">
               {!c.next_review_at ? <Checkbox checked={selected.includes(c.id)} onChange={e =>
@@ -242,8 +240,8 @@ export default function Workbench() {
                 </Popconfirm>
               </div>
             </div>
-          </article>)}
-        </div>
+          </article>}
+        </VirtualPane>
       </section>
     </div>
     {draft && <Modal open title={draft.id ? "编辑卡片" : `新增卡片 · 原文第 ${numbers.get(draft.chunk)} 段`}
