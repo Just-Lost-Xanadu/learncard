@@ -24,6 +24,7 @@ def pack():
 
         for file in ("docker-compose.yml", "start.sh", "backup.sh"):
             add(ROOT / "ops" / file, file)
+        add(ROOT / "LICENSE", "LICENSE")
         add(ROOT / "frontend/nginx.conf", "frontend/nginx.template")
         for file in ("Dockerfile", "requirements.txt", "alembic.ini"):
             add(ROOT / "backend" / file, "backend/" + file)

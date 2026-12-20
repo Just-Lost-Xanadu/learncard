@@ -78,3 +78,12 @@ docker compose ps
 - [接口约定](docs/api.md) · [数据库结构](docs/schema.sql) · [持续集成](.github/workflows/ci.yml)
 
 录屏使用独立测试账号，与[浏览器测试](frontend/tests/study.spec.ts)一样采用同步任务模式。真实队列由[后端集成测试](backend/tests/test_api.py)单独验证。
+
+## 开源许可
+
+LearnCard 的原创代码和配套文档采用 [MIT 许可](LICENSE)。分发软件副本或其重要部分时，请保留版权声明和许可文本。
+
+内置资料中改编自第三方的内容沿用各自的授权，截图、录屏和演示文档中引用的相应内容也适用以下许可。
+
+- [Web 开发问答](frontend/public/materials/sources.md)改编自 MDN Web Docs，原作者为 Mozilla Contributors。改编版按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 共享。
+- [服务发现、工作负载和持久化存储](frontend/public/readings/sources.md)三篇长文改编自 Kubernetes 中文文档，© The Kubernetes Authors，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
