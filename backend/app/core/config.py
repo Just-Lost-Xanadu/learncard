@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     # LLM
     llm_base_url: str = "https://api.deepseek.com"
     llm_api_key: str = ""
-    llm_model: str = "deepseek-chat"
+    llm_model: str = "deepseek-flash"
     llm_timeout: int = 90
 
     # 上传与切分

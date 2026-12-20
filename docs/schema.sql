@@ -9,8 +9,12 @@ CREATE TABLE app_user (
     email         VARCHAR(255) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
     nickname      VARCHAR(64),
+    guest_expires_at TIMESTAMPTZ,
+    deepseek_key  TEXT,  -- 密文
     created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+CREATE INDEX ix_app_user_guest_expires_at ON app_user(guest_expires_at);
 
 -- ---------------------------------------------------------------- 卡片集（分组）
 CREATE TABLE deck (
@@ -31,6 +35,7 @@ CREATE TABLE document (
     file_hash   CHAR(64) NOT NULL,                    -- sha256，用于重复上传检测
     file_path   VARCHAR(512) NOT NULL,
     file_type   VARCHAR(10) NOT NULL,                 -- docx / pdf / md / txt
+    key_version VARCHAR(64),
     mode        VARCHAR(20) NOT NULL DEFAULT 'exam',  -- exam/defense/understand/glossary/template/import/extract
     attempt     INTEGER NOT NULL DEFAULT 1,
     preview     BOOLEAN NOT NULL DEFAULT FALSE,

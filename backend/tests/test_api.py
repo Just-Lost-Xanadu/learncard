@@ -485,3 +485,145 @@ def test_stale_task_recovery(client, monkeypatch):
     assert client.post(f"/api/documents/{doc_id}/retry").is_success
     assert not pipeline.process_document.run(doc_id, 1)["ok"]
     assert pipeline.process_document.run(doc_id, 2)["ok"]
+
+
+def test_guest_isolation_and_registration(client):
+    def open_guest():
+        created = client.post("/api/auth/guest")
+        assert created.status_code == 201
+        client.headers["Authorization"] = "Bearer " + created.json()["access_token"]
+        return client.headers["Authorization"]
+
+    first = open_guest()
+    profile = client.get("/api/me").json()
+    assert profile["is_guest"] and profile["guest_expires_at"] and not profile["model_enabled"]
+    docs = client.get("/api/documents").json()
+    assert len(docs) == 1 and docs[0]["status"] == "done"
+    doc_id = docs[0]["id"]
+    cards = client.get("/api/review/next").json()["cards"]
+    assert len(cards) == 3
+    assert client.post("/api/review/submit", json={"card_id": cards[0]["id"], "rating": 4}).status_code == 200
+    assert upload(client).status_code == 403
+    assert upload(client, "extract").status_code == 201
+    assert client.post("/api/auth/claim", json={"email": "reader@example.com", "password": "example"}).status_code == 409
+    assert client.get("/api/me").json()["is_guest"]
+
+    open_guest()
+    assert client.get(f"/api/documents/{doc_id}").status_code == 404
+    assert client.delete(f"/api/documents/{doc_id}").status_code == 404
+    assert client.get("/api/review/next").json()["due_total"] == 3
+    assert client.post("/api/review/submit", json={"card_id": cards[0]["id"], "rating": 3}).status_code == 404
+    client.headers["Authorization"] = first
+    body = {"email": "new@example.com", "password": uuid4().hex}
+    saved = client.post("/api/auth/claim", json=body)
+    assert saved.status_code == 201
+    assert client.get("/api/me").status_code == 401
+    assert client.post("/api/auth/claim", json=body).status_code == 401
+    client.headers["Authorization"] = "Bearer " + saved.json()["access_token"]
+    account = client.get("/api/me").json()
+    assert not account["is_guest"] and account["id"] == profile["id"]
+    assert account["model_enabled"] and account["email"] == body["email"]
+    assert client.post("/api/auth/claim", json=body).status_code == 409
+    assert client.get("/api/stats").json()["daily"][-1]["reviewed"] == 1
+    assert client.post("/api/auth/login", json=body).status_code == 200
+    assert len(client.get("/api/documents").json()) == 2
+
+
+def test_guest_limits_and_expiry(client, tmp_path):
+    from datetime import datetime, timedelta, timezone
+    from app.models import User, Document
+
+    regular = client.headers["Authorization"]
+    token = client.post("/api/auth/guest").json()["access_token"]
+    client.headers["Authorization"] = f"Bearer {token}"
+    uid = client.get("/api/me").json()["id"]
+    assert client.post("/api/documents", data={"mode": "extract"}, files={
+        "file": ("large.txt", b"x" * (5 * 1024 * 1024 + 1))}).status_code == 413
+    for i in range(5):
+        assert client.post("/api/documents", data={"mode": "extract"}, files={
+            "file": ("sample.txt", f"复习间隔为 {i + 1} 天。")}).status_code == 201
+    assert upload(client, "extract").status_code == 429
+    assert len(list((tmp_path / str(uid)).glob("*"))) == 5
+    with documents.SessionLocal() as db:
+        db.get(User, uid).guest_expires_at = datetime.now(timezone.utc) - timedelta(seconds=5)
+        db.commit()
+    assert client.get("/api/me").status_code == 401
+    assert client.post("/api/auth/guest").status_code == 201
+    with documents.SessionLocal() as db:
+        assert db.get(User, uid) is None
+        assert db.query(Document).filter_by(user_id=uid).count() == 0
+    assert not list((tmp_path / str(uid)).glob("*"))
+    client.headers["Authorization"] = regular
+    assert client.get("/api/me").status_code == 200
+
+
+def test_personal_deepseek_flow(client, monkeypatch):
+    import httpx
+    from app.models import User
+    from app.services import deepseek
+    from app.generation import llm
+
+    monkeypatch.setattr(settings, "llm_api_key", "")
+    monkeypatch.setattr(settings, "llm_base_url", "https://example.invalid")
+    first = client.headers["Authorization"]
+    uid = client.get("/api/me").json()["id"]
+    url = "/api/me/deepseek"
+    key = "sk-" + uuid4().hex
+    calls = []
+
+    def verify(url, headers, **kwargs):
+        assert url == deepseek.ENDPOINT + "/models" and not kwargs["follow_redirects"]
+        request = httpx.Request("GET", url)
+        if headers["Authorization"] != "Bearer " + key:
+            return httpx.Response(401, request=request, text=key)
+        return httpx.Response(200, request=request, json={"data": [{"id": deepseek.MODEL}]})
+
+    monkeypatch.setattr(deepseek.httpx, "get", verify)
+    assert client.put(url, json={"api_key": "abc"}).status_code == 400
+    result = client.put(url, json={"api_key": " " + key + " "})
+    assert result.is_success and result.json()["personal_key"] and result.json()["model_enabled"]
+    assert key not in result.text and key not in client.get("/api/me").text
+    with documents.SessionLocal() as db:
+        saved = db.get(User, uid).deepseek_key
+        assert key not in saved and deepseek.key_store(uid).decrypt(saved.encode()).decode() == key
+    failed = client.put(url, json={"api_key": "sk-" + uuid4().hex})
+    assert failed.status_code == 400 and key not in failed.text
+
+    def reply(request):
+        calls.append((str(request.url), request.headers["Authorization"], json.loads(request.content)["model"]))
+        content = json.dumps({"cards": [{"question": "怎样安排复习？", "answer": "逐步延长两次复习之间的时间。"}]})
+        return httpx.Response(200, json={"choices": [{"index": 0, "message": {"role":"assistant", "content":content}}]})
+
+    real_client = httpx.Client
+    monkeypatch.setattr(llm, "httpx", SimpleNamespace(Client=lambda **kw: real_client(transport=httpx.MockTransport(reply), **kw)))
+    monkeypatch.setattr(pipeline, "generate_cards", llm.generate_cards)
+    doc_id = upload(client).json()["document_id"]
+    assert client.get(f"/api/documents/{doc_id}").json()["card_count"] == 1
+    assert calls == [(deepseek.ENDPOINT + "/chat/completions", "Bearer " + key, deepseek.MODEL)]
+
+    other = client.post("/api/auth/register", json={"email":"other@example.com","password":uuid4().hex})
+    client.headers["Authorization"] = "Bearer " + other.json()["access_token"]
+    assert not client.get("/api/me").json()["model_enabled"]
+    assert upload(client).status_code == 503
+    assert client.delete(url).is_success
+    guest = client.post("/api/auth/guest")
+    client.headers["Authorization"] = "Bearer " + guest.json()["access_token"]
+    assert client.put(url, json={"api_key": key}).status_code == 403
+    assert client.delete(url).status_code == 403
+    client.headers["Authorization"] = first
+    assert client.get("/api/me").json()["personal_key"]
+    assert not client.delete(url).json()["model_enabled"]
+    with documents.SessionLocal() as db:
+        assert db.get(User, uid).deepseek_key is None
+
+
+def test_deepseek_removed_while_pending(client, monkeypatch):
+    from app.api import auth
+    monkeypatch.setattr(auth, "verify_key", lambda key: None)
+    monkeypatch.setattr(pipeline.process_document, "delay", lambda *args: SimpleNamespace(id="queued"))
+    monkeypatch.setattr(pipeline, "generate_cards", lambda *args: pytest.fail("密钥删除后不应改用共享密钥"))
+    url = "/api/me/deepseek"
+    assert client.put(url, json={"api_key": "sk-" + uuid4().hex}).is_success
+    doc_id = upload(client).json()["document_id"]
+    assert client.delete(url).json()["model_enabled"]
+    assert "配置已变更" in pipeline.process_document.run(doc_id)["error"]

@@ -67,3 +67,17 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run build
+      - name: Verify cloud package
+        working-directory: .
+        run: |
+          bash -n ops/start.sh
+          bash -n ops/backup.sh
+          python3 ops/pack.py
+          mkdir -p "$RUNNER_TEMP/learncard"
+          tar -xzf learncard-cloud.tar.gz -C "$RUNNER_TEMP/learncard"
+          cd "$RUNNER_TEMP/learncard"
+          test ! -e .env
+          test -f frontend/dist/index.html
+          test -f frontend/nginx.template
+          touch .env
+          POSTGRES_PASSWORD=ci docker compose config -q

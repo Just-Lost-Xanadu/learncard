@@ -44,12 +44,15 @@ export default function Workbench() {
   const visible = useMemo(() => cards.filter(c => c.kind === kind), [cards, kind]);
   const term = query.trim();
 
+  const searched = useRef("");
   const results = useMemo(() => term ? chunks.filter(c => c.content.toLowerCase().includes(term.toLowerCase())) : [], [term, chunks]);
 
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
     setLoading(true);
+    setDoc(undefined); setSelection(undefined); setDraft(undefined);
+    setSelected([]); setQuery("");
     Promise.all([client.get<DocumentItem>(base, {signal}), client.get<ChunkItem[]>(base + "/chunks", {signal}),
       client.get<CardItem[]>(base + "/cards", {signal})]).then(([d, c, cs]) => {
       if (signal.aborted) return;
@@ -90,8 +93,10 @@ export default function Workbench() {
   }
   function find(delta: number) {
     if (!results.length) return;
-    const idx = results.findIndex(c => c.id === activeChunk);
-    focusChunk(results[idx < 0 ? 0 : (idx + delta + results.length) % results.length].id, true);
+    const idx = searched.current === term ? results.findIndex(c => c.id === activeChunk) : -1;
+    searched.current = term;
+    const start = delta > 0 ? 0 : results.length - 1;
+    focusChunk(results[idx < 0 ? start : (idx + delta + results.length) % results.length].id, true);
   }
   function selectText() {
     const range = window.getSelection();
@@ -181,7 +186,7 @@ export default function Workbench() {
         <div className="row panel-head">
           <strong>原文</strong>
           <div className="tools">
-            <Input aria-label="搜索原文" value={query} onChange={e => setQuery(e.target.value)} allowClear
+            <Input aria-label="搜索原文" value={query} onChange={e => { searched.current = ""; setQuery(e.target.value); }} allowClear
               prefix={<SearchOutlined />} placeholder="搜索原文" onPressEnter={() => find(1)} maxLength={80} />
             {term ? <>
               <small>{results.length} 段</small>

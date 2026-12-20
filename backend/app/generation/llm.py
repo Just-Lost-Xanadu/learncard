@@ -5,7 +5,10 @@ from __future__ import annotations
 import json
 import re
 
+import httpx
 from openai import OpenAI
+
+from app.services.deepseek import ENDPOINT, MODEL
 
 from app.generation.prompts import build_prompt
 from app.core.config import settings
@@ -37,13 +40,20 @@ def _extract_json(raw: str) -> dict:
         return json.loads(m.group(0))
 
 
-def generate_cards(chunk: str, mode: str, focus: str = "") -> list[dict]:
+def generate_cards(chunk: str, mode: str, focus: str = "", personal_key: str | None = None) -> list[dict]:
     """返回 [{"question": ..., "answer": ...}, ...]；结构不合法则抛 ValueError。"""
-    resp = get_client().chat.completions.create(
-        model=settings.llm_model,
-        temperature=0.2,
-        messages=[{"role": "user", "content": build_prompt(chunk, mode, focus)}],
-    )
+    messages = [{"role": "user", "content": build_prompt(chunk, mode, focus)}]
+    if personal_key:
+        # 个人凭据不进入共享的 SDK 客户端，也不跟随重定向。
+        with OpenAI(api_key=personal_key, base_url=ENDPOINT, timeout=settings.llm_timeout,
+                    max_retries=0, http_client=httpx.Client(follow_redirects=False)) as client:
+            resp = client.chat.completions.create(
+                model=MODEL, messages=messages, extra_body={"thinking": {"type": "disabled"}},
+            )
+    else:
+        resp = get_client().chat.completions.create(
+            model=settings.llm_model, temperature=0.2, messages=messages,
+        )
     raw = resp.choices[0].message.content or ""
     data = _extract_json(raw)
     cards = data.get("cards") if isinstance(data, dict) else None

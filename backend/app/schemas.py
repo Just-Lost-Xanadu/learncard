@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
+from pydantic import SecretStr, BaseModel, ConfigDict, EmailStr, Field, model_validator
 
 Mode = Literal["exam", "defense", "understand", "glossary", "template", "import", "extract"]
 
@@ -25,7 +25,15 @@ class TokenOut(BaseModel):
     expires_in: int
 
 
+class DeepSeekIn(BaseModel):
+    api_key: SecretStr
+
+
 class UserOut(BaseModel):
+    is_guest: bool
+    guest_expires_at: datetime | None
+    model_enabled: bool = False
+    personal_key: bool = False
     id: int
     email: str
     nickname: str | None

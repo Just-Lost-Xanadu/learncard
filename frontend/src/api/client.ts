@@ -59,7 +59,7 @@ export interface StatsOut {
 }
 
 // ---------------------------------------------------------------- 客户端
-const TOKEN_KEY = "learncard_token";
+export const TOKEN_KEY = "learncard_token";
 
 export const client = axios.create({ baseURL: "/api", timeout: 120000 });
 
@@ -72,9 +72,11 @@ client.interceptors.request.use((config) => {
 client.interceptors.response.use(
   (resp) => resp,
   (error) => {
-    if (error.response?.status === 401 && !location.pathname.startsWith("/login")) {
-      localStorage.removeItem(TOKEN_KEY);
-      location.href = "/login";
+    const url = error.config?.url || "";
+    if (error.response?.status === 401 && !url.startsWith("/auth/") && url !== "/me"
+        && error.config?.headers?.Authorization === "Bearer " + getToken()) {
+      clearToken();
+      location.replace("/documents");
     }
     return Promise.reject(error);
   },
@@ -90,12 +92,51 @@ export function setToken(token: string): void {
 
 export function clearToken(): void {
   localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem("learncard_email");
+}
+
+export interface Account {
+  id: number;
+  email: string;
+  is_guest: boolean;
+  guest_expires_at: string | null;
+  model_enabled: boolean;
+  personal_key: boolean;
+}
+
+async function loadAccount(): Promise<Account> {
+  const token = getToken();
+  if (token) {
+    try {
+      return (await client.get<Account>("/me")).data;
+    } catch (error) {
+      if (!axios.isAxiosError(error) || error.response?.status !== 401) throw error;
+      if (getToken() === token) clearToken();
+    }
+  }
+  const { data } = await client.post<TokenOut>("/auth/guest");
+  setToken(data.access_token);
+  return (await client.get<Account>("/me")).data;
+}
+
+// 串行处理首次访问，避免两个标签页同时创建不同的体验账号。
+let initializing: Promise<Account> | undefined;
+export function openAccount(): Promise<Account> {
+  if (!initializing) {
+    const start = async (): Promise<Account> => {
+      if (navigator.locks) return await navigator.locks.request("learncard-session", loadAccount);
+      return loadAccount();
+    };
+    initializing = start().finally(() => { initializing = undefined; });
+  }
+  return initializing;
 }
 
 export function errMsg(error: unknown): string {
   if (axios.isAxiosError(error)) {
     const detail = error.response?.data?.detail;
     if (typeof detail === "string") return detail;
+    if (error.response?.status === 429) return "操作过于频繁，请稍后再试";
     if (Array.isArray(detail)) return detail.map((item) => item.msg).join("，");
   }
   return error instanceof Error ? error.message : "请求失败";

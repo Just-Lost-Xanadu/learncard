@@ -1,24 +1,22 @@
 import { Brand, Landscape } from "../components/Brand";
 import { MailOutlined, LockOutlined, UserOutlined, ArrowRightOutlined } from "@ant-design/icons";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Button, Form, Input, message } from "antd";
 import { client, errMsg, setToken } from "../api/client";
 
-export default function Login() {
-  const navigate = useNavigate();
-  const [tab, setTab] = useState("login");
+export default function Login({guest}: {guest: boolean}) {
+  const [params] = useSearchParams();
+  const [tab, setTab] = useState(params.has("register") ? "register" : "login");
   const [loading, setLoading] = useState(false);
 
   async function submit(values: { email: string; password: string; nickname?: string }) {
     setLoading(true);
     try {
-      const url = tab === "login" ? "/auth/login" : "/auth/register";
+      const url = tab === "login" ? "/auth/login" : guest ? "/auth/claim" : "/auth/register";
       const { data } = await client.post(url, values);
       setToken(data.access_token);
-      localStorage.setItem("learncard_email", values.email);
-      message.success(tab === "login" ? "登录成功" : "注册成功");
-      navigate("/documents");
+      location.replace(params.has("ai") ? "/documents?ai=1" : "/documents");
     } catch (error) {
       message.error(errMsg(error));
     } finally {
@@ -39,7 +37,9 @@ export default function Login() {
     <section className="auth">
       <div className="auth-inner">
         <h2>{login ? "欢迎回来" : "创建账号"}</h2>
-        <p>{login ? "登录 LearnCard，继续上次的学习。" : "整理第一份资料，开始每天的复习。"}</p>
+        <p>{guest
+          ? login ? "登录已有账号会切换资料库，当前体验记录不会合并。" : "注册后保留当前资料、卡片和复习记录，可跨设备继续学习。"
+          : login ? "登录 LearnCard，继续上次的学习。" : "整理第一份资料，开始每天的复习。"}</p>
         <Form key={tab} layout="vertical" size="large" requiredMark={false} onFinish={submit}>
           <Form.Item name="email" label="邮箱" rules={[{ required: true, type: "email", message: "请输入有效邮箱" }]}>
             <Input autoComplete="email" prefix={<MailOutlined />} placeholder="you@example.com" />
@@ -59,6 +59,7 @@ export default function Login() {
             {login ? "立即注册" : "返回登录"}
           </Button>
         </div>
+        <Link className="back-study" to="/documents">{guest ? "返回资料库" : "免注册体验"}</Link>
       </div>
     </section>
   </main>;

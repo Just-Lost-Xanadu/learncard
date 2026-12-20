@@ -11,13 +11,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import redis
+from cryptography.fernet import InvalidToken
+from openai import APIStatusError
 from celery.utils.log import get_task_logger
 
 from app.generation.llm import generate_cards
 from app.core.config import settings
 from app.db import SessionLocal
 from sqlalchemy import update
-from app.models import Card, Chunk, Document
+from app.models import Card, Chunk, Document, User
+from app.services.deepseek import key_store, key_version
 from app.services.extract import extract
 from app.services.generate import validate
 from app.services.parse import ChunkData, build_chunks, parse_questions, read_document
@@ -189,6 +192,16 @@ def _run_pipeline(db, doc: Document) -> None:  # noqa: ANN001
         if doc.card_limit and created >= doc.card_limit:
             break
         check_attempt(db, doc)
+        # 每个分块前核对任务提交时的配置，移除或更换后不转用其他密钥。
+        personal_key = None
+        encrypted = db.query(User.deepseek_key).filter_by(id=doc.user_id).scalar()
+        if key_version(encrypted) != doc.key_version:
+            raise ProcessingError("AI 配置已变更，请确认密钥后重试")
+        if encrypted:
+            try:
+                personal_key = key_store(doc.user_id).decrypt(encrypted.encode()).decode()
+            except InvalidToken:
+                raise ProcessingError("请重新保存 DeepSeek 密钥后重试") from None
         db.commit()  # 等待外部服务时释放连接
         set_progress(doc.id, "generating", i - 1, len(chunks))
 
@@ -199,9 +212,17 @@ def _run_pipeline(db, doc: Document) -> None:  # noqa: ANN001
             continue
 
         try:
-            raw_cards = generate_cards(c.content, doc.mode, doc.focus or "")
+            raw_cards = generate_cards(c.content, doc.mode, doc.focus or "", personal_key)
+        except APIStatusError as exc:
+            # 模型服务的原始错误可能包含密钥或资料片段。
+            reason = {401: "密钥无效，请重新配置", 403: "请检查密钥权限",
+                      402: "模型账户余额不足", 429: "请求过于频繁，请稍后重试"}.get(exc.status_code)
+            if reason:
+                raise ProcessingError(reason) from None
+            failed_chunks += 1
+            continue
         except Exception as exc:  # noqa: BLE001
-            logger.warning("chunk %s failed: %s", c.idx, exc)
+            logger.warning("chunk %s failed: %s", c.idx, type(exc).__name__)
             failed_chunks += 1
             continue
 

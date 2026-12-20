@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Button, Dropdown, Empty, Input, Modal, Popconfirm, Progress, Select, Spin, Tag, message } from "antd";
 import { ArrowRightOutlined, BookOutlined, ClockCircleOutlined, DeleteOutlined, EditOutlined,
   FolderOutlined, MoreOutlined, PlusOutlined, SearchOutlined, ReadOutlined } from "@ant-design/icons";
-import { client, errMsg, streamProgress, type DocumentItem, type ProgressEvent } from "../api/client";
+import { client, errMsg, streamProgress, type Account, type DocumentItem, type ProgressEvent } from "../api/client";
 import { MODES } from "../components/ModeSelect";
 import { Landscape } from "../components/Brand";
 import ImportDialog from "../components/ImportDialog";
@@ -30,7 +30,7 @@ const STATUS_TAG: Record<string, { color: string; text: string }> = {
   failed: { color: "error", text: "失败" },
 };
 
-export default function Documents() {
+export default function Documents({account, onAccount}: {account: Account; onAccount: (account: Account) => void}) {
   const [decks, setDecks] = useState<Deck[]>([]);
   const [recent, setRecent] = useState<Recent[]>([]);
   const [deck, setDeck] = useState<number>();
@@ -42,7 +42,13 @@ export default function Documents() {
   const [list, setList] = useState<DocumentItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [libraryOpen, setLibraryOpen] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const startAI = params.get("ai") === "1";
   const [open, setOpen] = useState(false);
+  function closeImport() {
+    setOpen(false);
+    if (startAI) setParams({}, {replace:true});
+  }
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState<Record<number, ProgressEvent>>({});
   const [page, setPage] = useState(1);
@@ -141,6 +147,7 @@ export default function Documents() {
   const categories = [{id: 0, name: "未分类"}, ...decks];
   const filtered = !!(query || state || deck !== undefined);
   const latest = recent[0];
+  const starter = account.is_guest && !filtered && !latest && !failed && list.slice().reverse().find(doc => doc.status === "done" && !doc.preview && doc.card_count > 0);
   const destination = (doc: DocumentItem) => {
     const position = recent.find(item => item.id === doc.id);
     return "/documents/" + doc.id + (position ? "?chunk=" + position.chunk_id : "");
@@ -155,7 +162,18 @@ export default function Documents() {
       </div>
     </div>
 
-    {latest ? <section className="recent">
+    {starter ? <section className="recent intro starter">
+      <div className="continue">
+        <div className="kicker"><ReadOutlined /> 游客体验</div>
+        <h2>从一张卡片开始</h2>
+        <p>选中原文制卡，或直接翻卡自测。</p>
+        <div className="tools">
+          <Link className="primary-action" to={destination(starter)}>开始阅读 <ArrowRightOutlined /></Link>
+          <Link to="/review">试试复习 <ArrowRightOutlined /></Link>
+        </div>
+      </div>
+      <Landscape />
+    </section> : latest ? <section className="recent">
       <div className="continue">
         <div className="kicker"><ClockCircleOutlined /> 最近学习</div>
         <h2>{latest.filename}</h2>
@@ -180,6 +198,9 @@ export default function Documents() {
       <Landscape />
     </section>}
 
+    {account.guest_expires_at && <div className="guest-notice">
+      体验有效至 {new Date(account.guest_expires_at).toLocaleDateString("zh-CN")}，注册可保留资料和学习记录。
+    </div>}
     <section className="shelf">
       <div className="row filters">
         <div className="tools">
@@ -255,7 +276,7 @@ export default function Documents() {
       </div>}
     </section>
     {libraryOpen && <Library close={() => setLibraryOpen(false)} list={list} upload={uploadFile} deck={deck} />}
-    {open && <ImportDialog close={() => setOpen(false)} decks={decks} selected={deck} upload={uploadFile} loading={uploading} />}
+    {(open || startAI) && <ImportDialog startAI={startAI} account={account} onAccount={onAccount} close={closeImport} decks={decks} selected={deck} upload={uploadFile} loading={uploading} />}
     {editing && <Modal title={editing.id ? "重命名分类" : "新建分类"} open onCancel={() => setEditing(undefined)}
       okButtonProps={{disabled: !name.trim()}} onOk={() => change(() => editing.id
         ? client.patch("/decks/" + editing.id, {name}) : client.post("/decks", {name}), () => setEditing(undefined))}>

@@ -81,7 +81,7 @@ nav a.active { background:var(--mint); color:var(--green); font-weight:600 }
 .dialog-row { margin-bottom:15px }
 .modes { display:grid; grid-template-columns:repeat(6,1fr); gap:8px }
 .modes button { grid-column:span 2; text-align:left; border:1px solid var(--line); border-radius:10px; background:white; padding:10px; font-weight:600 }
-.modes button:nth-child(-n+2) { grid-column:span 3 }
+.modes.local button { grid-column:auto }
 .modes button[aria-pressed=true] { border-color:var(--green); color:var(--green); background:#edf8f1 }
 .modes small { font-size:12px; font-weight:400 }
 .notice { font-size:13px; background:#f7f7ed; color:#63582e; padding:12px 14px; border-radius:10px; margin:12px 0; line-height:1.8 }
@@ -220,7 +220,7 @@ kbd { font:12px "Segoe UI",sans-serif; padding:2px 6px; border:1px solid; border
   .story h1 { font-size:26px }
   .story p { max-width:none; font-size:13px; margin-bottom:0 }
   .modes { grid-template-columns:1fr 1fr }
-  .modes button,.modes button:nth-child(-n+2) { grid-column:span 1; padding:8px }
+  .modes button { grid-column:span 1; padding:8px }
   .modes small { font-size:11px }
   .dialog-row { flex-wrap:wrap }
   .work-head small { display:none }
@@ -255,3 +255,48 @@ kbd { font:12px "Segoe UI",sans-serif; padding:2px 6px; border:1px solid; border
 @media(max-width:600px) { .plan-bar small { order:3 } }
 .pane { overflow-anchor:none; scrollbar-gutter:stable }
 .virtual-row { position:absolute; top:0; left:0; width:100%; display:flow-root }
+
+/* 访客入口与注册 */
+.account .save-account,.starter .primary-action { background:var(--green); color:white; border-radius:10px; padding:9px 15px }
+.account .save-account:hover,.starter .primary-action:hover { background:#1d8064 }
+.account { gap:16px }
+.session-error { padding:20vh 16px 0; text-align:center }
+.session-error .brand { justify-content:center; margin-bottom:26px }
+.back-study { display:block; text-align:center; margin-top:16px }
+.starter .tools { gap:22px }
+.starter .tools a { margin:0 }
+.starter .continue h2 { font-size:26px; margin-top:8px }
+.guest-notice { margin:-10px 0 18px; color:var(--muted); font-size:13px }
+.modes.local { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.guest-quota { margin:10px 0 }
+@media (max-width:600px) {
+  .account { gap:10px }
+  .account .save-account { padding:8px 11px }
+  .guest-notice { margin:0 2px 14px; font-size:12px }
+  .starter .continue h2 { font-size:21px }
+  .starter .continue p { max-width:100% }
+  .starter svg.landscape { width:90px; right:4px; top:5px }
+  .starter .tools { gap:18px }
+}
+
+.method-tabs { margin:18px 0 12px }
+.method-tabs .ant-segmented { background:#edf2ef; padding:4px }
+.method-tabs .ant-segmented-item-selected { color:var(--green); font-weight:600 }
+.deepseek { background:#f2f8f5; border:1px solid #d4e8dd; border-radius:12px; padding:12px 14px; margin-bottom:12px }
+.deepseek strong { color:var(--green) }
+.deepseek .row { flex-wrap:wrap; gap:6px }
+.deepseek a { font-size:13px; white-space:nowrap }
+.deepseek small { font-size:12px; margin-top:4px }
+.deepseek .tools { gap:2px }
+.key-entry { display:flex; gap:8px; margin:10px 0 4px }
+.key-entry .ant-input-affix-wrapper { min-width:0 }
+.key-error { color:#a62c26; margin-top:6px; font-size:13px }
+.modes.ai button:disabled { opacity:1; color:#64796f; background:#fafcfb; cursor:default }
+@media(min-width:601px) { .modes.ai button:nth-last-child(-n+2) { grid-column:span 3 } }
+@media(max-width:600px) {
+  .modes.ai button:last-child { grid-column:span 2 }
+  .method-tabs .ant-segmented-item-label { padding:0 3px; font-size:13px }
+  .deepseek { padding:10px }
+  .key-entry { flex-wrap:wrap }
+  .key-entry .ant-input-affix-wrapper { flex:1 0 164px }
+}

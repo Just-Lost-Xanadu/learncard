@@ -27,6 +27,11 @@ test("虚拟列表跨屏搜索、双向定位和恢复阅读位置", async ({pag
   expect(await page.locator(".passage").count()).toBeLessThan(40);
   expect(await page.locator(".note").count()).toBeLessThan(40);
   const search = page.getByPlaceholder("搜索原文");
+  await search.fill("窗口编号");
+  await search.press("Enter");
+  await expect(page.locator(".passage.active")).toContainText("窗口编号0的");
+  await search.press("Enter");
+  await expect(page.locator(".passage.active")).toContainText("窗口编号1的");
   await search.fill("窗口编号239");
   await search.press("Enter");
   await expect(page.locator(".passage.active mark")).toBeInViewport();

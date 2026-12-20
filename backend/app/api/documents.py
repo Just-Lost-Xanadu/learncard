@@ -16,6 +16,7 @@ from app.core.config import settings
 from app.db import SessionLocal, get_db
 from app.models import Chunk, Deck, Document, User
 from app.schemas import ChunkOut, DocumentOut, UploadOut
+from app.services.deepseek import key_version
 from app.tasks.pipeline import ACTIVE, expire_jobs, get_progress, process_document
 
 router = APIRouter(tags=["documents"])
@@ -66,6 +67,13 @@ def upload_document(
     if mode not in ALLOWED_MODES:
         raise HTTPException(422, f"不支持的处理方式：{mode}")
 
+    if user.is_guest:
+        if mode not in {"extract", "import"}:
+            raise HTTPException(403, "体验模式仅支持本地摘录和问答导入")
+        # 并发上传先串行核对配额，注册后不再受游客限制。
+        db.query(User.id).filter_by(id=user.id).with_for_update().one()
+        if db.query(Document).filter_by(user_id=user.id).count() >= 6:
+            raise HTTPException(429, "体验资料已满，请先删除一份资料或注册保存进度")
     suffix = Path(file.filename or "").suffix.lower()
     if mode == "import" and suffix not in {".md", ".txt"}:
         raise HTTPException(422, "导入已有问答仅支持 Markdown 和 TXT")
@@ -78,13 +86,14 @@ def upload_document(
         deck = db.get(Deck, deck_id)
         if deck is None or deck.user_id != user.id:
             raise HTTPException(404, "卡片集不存在")
-    if mode not in {"import", "extract"} and not settings.llm_api_key.strip():
-        raise HTTPException(503, "尚未配置模型服务，可选择「长文摘录」或「导入已有问答」")
-    raw = file.file.read(settings.max_upload_mb * 1024 * 1024 + 1)
+    if mode not in {"import", "extract"} and not (user.deepseek_key or settings.llm_api_key.strip()):
+        raise HTTPException(503, "请先配置 DeepSeek 密钥，或选择「长文摘录」或「导入已有问答」")
+    limit = min(settings.max_upload_mb, 5) if user.is_guest else settings.max_upload_mb
+    raw = file.file.read(limit * 1024 * 1024 + 1)
     if not raw:
         raise HTTPException(422, "文件为空")
-    if len(raw) > settings.max_upload_mb * 1024 * 1024:
-        raise HTTPException(413, f"文件超过 {settings.max_upload_mb}MB")
+    if len(raw) > limit * 1024 * 1024:
+        raise HTTPException(413, f"文件超过 {limit}MB")
 
     file_hash = hashlib.sha256(raw).hexdigest()
     duplicated = (
@@ -111,6 +120,7 @@ def upload_document(
         file_path=str(file_path),
         file_type=suffix.lstrip("."),
         mode=mode,
+        key_version=key_version(user.deepseek_key) if mode not in {"import", "extract"} else None,
         preview=preview and mode != "template",
         card_limit=card_limit if mode not in {"template", "import"} else None,
         focus=(focus or "").strip() or None,
@@ -168,7 +178,7 @@ def delete_document(
     path = Path(doc.file_path)
     db.delete(doc)
     db.commit()
-    if path.exists():
+    if path.is_file():
         path.unlink(missing_ok=True)
 
 
@@ -262,11 +272,13 @@ def retry(document_id: int, user: User = Depends(get_current_user), db: Session 
         raise HTTPException(409, "只允许重试失败或已取消的任务")
     if not Path(doc.file_path).is_file():
         raise HTTPException(409, "原文件已丢失，请重新上传")
-    if doc.mode not in {"import", "extract"} and not settings.llm_api_key.strip():
+    if doc.mode not in {"import", "extract"} and not (user.deepseek_key or settings.llm_api_key.strip()):
         raise HTTPException(503, "请先配置模型服务")
     # 兼容旧版本生成失败后已经提交的分块。已完成的资料禁止重试。
     db.query(Chunk).filter_by(document_id=doc.id).delete()
     doc.chunk_count = doc.char_count = 0
+    if doc.mode not in {"import", "extract"}:
+        doc.key_version = key_version(user.deepseek_key)
     doc.attempt += 1
     doc.status, doc.error_msg = "pending", None
     db.commit()

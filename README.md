@@ -2,7 +2,9 @@
 
 把长文里的重点做成复习卡，忘记上下文时，一键回到原文。上传讲义、选文制卡、按评分安排下次复习，全程可以在本地完成。
 
-[65 秒操作录屏](docs/demo.mp4) · [项目介绍 PDF](docs/showcase.pdf) · [手机界面](docs/screenshots/mobile.png) · [快速启动](#快速启动) · [开发与测试](docs/development.md)
+[**在线体验**](https://learncard.final-fantasy.cn/) · [65 秒操作录屏](docs/demo.mp4) · [项目介绍 PDF](docs/showcase.pdf) · [手机界面](docs/screenshots/mobile.png) · [快速启动](#快速启动) · [开发与测试](docs/development.md)
+
+打开网站即可用示例卡片练习，无需注册或 API Key。想跨设备保留学习记录时，选择「注册保存」。
 
 ![双栏工作台：搜索「节点」，在原文与关联卡片之间跳转](docs/screenshots/workbench.png)
 
@@ -60,7 +62,9 @@ docker compose up -d --build
 docker compose ps
 ```
 
-[健康检查](http://localhost:5173/api/health)通过后，打开[资料库](http://localhost:5173)注册账号。
+[健康检查](http://localhost:5173/api/health)通过后，打开[资料库](http://localhost:5173)即可体验。点「开始阅读」查看示例，或点「试试复习」直接练习 3 张卡片。注册可保留当前进度。
+
+可选的 AI 制卡入口在「添加资料 → AI 制卡 · DeepSeek」。登录后粘贴个人 API Key，点击「验证并保存」即可使用。[配置说明](docs/guide.md#deepseek-制卡)
 
 1. 在「内置资料 → 长文阅读」导入《一次导出任务积压的排查笔记》。
 2. 搜索「进度」并回车，选中一段文字，点击「选文制卡」并保存。
@@ -69,6 +73,7 @@ docker compose ps
 ## 更多资料
 
 - [使用指南](docs/guide.md) · 文件限制、内置资料署名、可选模型服务与数据外发说明
+- [单机部署与备份](ops/README.md) · 构建发布包、HTTPS 反向代理、按 IP 限流与恢复验证
 - [开发与排查](docs/development.md) · 代码入口、数据库迁移、性能对照与自动化测试
 - [接口约定](docs/api.md) · [数据库结构](docs/schema.sql) · [持续集成](.github/workflows/ci.yml)
 

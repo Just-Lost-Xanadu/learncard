@@ -1,13 +1,17 @@
 # LearnCard 接口
 
-所有路径前加 `/api`。健康检查、注册和登录公开，其他接口需提供 `Authorization: Bearer <token>`。业务错误的 `detail` 为字符串，参数校验错误可能返回数组。字段定义见运行服务的 [OpenAPI](http://localhost:8000/docs)。
+所有路径前加 `/api`。健康检查、创建游客、注册和登录公开，其他接口需提供 `Authorization: Bearer <token>`。业务错误的 `detail` 为字符串，参数校验错误可能返回数组。字段定义见运行服务的 [OpenAPI](http://localhost:8000/docs)。
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET | `/health` | 进程状态 |
+| POST | `/auth/guest` | 创建独立游客和示例，返回令牌和有效秒数 |
+| POST | `/auth/claim` | 携带游客令牌，提交注册信息，保留进度并换发正式令牌，旧令牌立即失效 |
 | POST | `/auth/register` | 邮箱、密码及可选昵称，返回令牌和有效秒数 |
 | POST | `/auth/login` | 邮箱、密码，返回令牌和有效秒数 |
-| GET | `/me` | 当前用户 |
+| GET | `/me` | 当前用户、游客状态、到期时间、模型可用性 model_enabled 与个人密钥状态 personal_key |
+| PUT | `/me/deepseek` | 登录后提交 api_key，验证可用模型后加密保存，返回更新后的用户信息，不返回密钥 |
+| DELETE | `/me/deepseek` | 删除个人密钥，返回更新后的用户信息 |
 | GET | `/documents` | 按文件名 q、状态 state（done、active、failed、cancelled）、分类 deck_id（0 为未分类）过滤，按创建时间倒序，page 从 1 开始，size 默认 20，最多 100 |
 | POST | `/documents` | multipart 上传 file、mode 和可选 focus、deck_id、preview、card_limit，返回 document_id 与 task_id |
 | GET | `/documents/{id}` | 状态、字数、块数、卡片数和处理提示 |

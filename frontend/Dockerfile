@@ -1,7 +1,8 @@
 FROM node:20-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+ARG NPM_CONFIG_REGISTRY=https://registry.npmjs.org
+RUN --mount=type=cache,id=learncard-npm,target=/root/.npm npm ci --no-audit --no-fund --prefer-offline --maxsockets=6
 COPY . .
 RUN npm run build
 

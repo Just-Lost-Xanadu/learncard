@@ -8,9 +8,17 @@ export const MODES = [
   { key: "template", title: "结构模板", desc: "整篇提取章节骨架" },
 ];
 
-export default function ModeSelect({ value, onChange }: { value: string; onChange: (mode: string) => void }) {
-  return <div className="modes">{MODES.map((m) =>
-    <button key={m.key} aria-pressed={m.key === value} onClick={() => onChange(m.key)}>
+interface Props {
+  value: string;
+  onChange: (mode: string) => void;
+  local: boolean;
+  disabled: boolean;
+}
+
+export default function ModeSelect({value, onChange, local, disabled}: Props) {
+  const modes = MODES.filter(m => local === (m.key === "extract" || m.key === "import"));
+  return <div className={local ? "modes local" : "modes ai"}>{modes.map(m =>
+    <button key={m.key} disabled={disabled} aria-pressed={!disabled && m.key === value} onClick={() => onChange(m.key)}>
       {m.title}<small>{m.desc}</small>
     </button>)}</div>;
 }

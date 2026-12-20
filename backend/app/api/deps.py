@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from datetime import datetime, timezone
+
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
@@ -20,7 +22,7 @@ def get_current_user(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="未登录"
         )
     try:
-        user_id = decode_token(credentials.credentials)
+        user_id, guest = decode_token(credentials.credentials)
     except Exception:  # noqa: BLE001 - token 过期/伪造统一按未授权处理
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="登录已失效"
@@ -31,4 +33,7 @@ def get_current_user(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="用户不存在"
         )
+    # 升级成正式账号后，原来的匿名凭据立即失效。
+    if user.is_guest != guest or (guest and user.guest_expires_at <= datetime.now(timezone.utc)):
+        raise HTTPException(401, "体验已到期或账号已变更")
     return user

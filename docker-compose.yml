@@ -1,5 +1,6 @@
 services:
   postgres:
+    restart: unless-stopped
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: learncard
@@ -16,6 +17,7 @@ services:
       retries: 10
 
   redis:
+    restart: unless-stopped
     image: redis:7-alpine
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
@@ -29,10 +31,11 @@ services:
       retries: 10
 
   backend:
+    restart: unless-stopped
     build:
       context: ./backend
     env_file:
-      - .env
+      - ${LEARNCARD_ENV_FILE:-.env}
     environment:
       DATABASE_URL: postgresql+psycopg://learncard:${POSTGRES_PASSWORD:-learncard_dev}@postgres:5432/learncard
       REDIS_URL: redis://redis:6379/0
@@ -53,10 +56,11 @@ services:
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
   worker:
+    restart: unless-stopped
     build:
       context: ./backend
     env_file:
-      - .env
+      - ${LEARNCARD_ENV_FILE:-.env}
     environment:
       DATABASE_URL: postgresql+psycopg://learncard:${POSTGRES_PASSWORD:-learncard_dev}@postgres:5432/learncard
       REDIS_URL: redis://redis:6379/0
@@ -72,6 +76,7 @@ services:
     command: ["celery", "-A", "app.tasks.celery_app", "worker", "-l", "info", "--pool=solo"]
 
   frontend:
+    restart: unless-stopped
     build:
       context: ./frontend
     depends_on:

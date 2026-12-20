@@ -1,0 +1,99 @@
+services:
+  postgres:
+    restart: unless-stopped
+    logging:
+      driver: local
+    image: postgres:16-alpine
+    command: ["postgres", "-c", "shared_buffers=64MB"]
+    environment:
+      POSTGRES_USER: learncard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing_POSTGRES_PASSWORD}
+      POSTGRES_DB: learncard
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U learncard -d learncard"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    restart: unless-stopped
+    logging:
+      driver: local
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    logging:
+      driver: local
+    image: learncard-api:cloud-01
+    pull_policy: never
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://learncard:${POSTGRES_PASSWORD:?missing_POSTGRES_PASSWORD}@postgres:5432/learncard
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  worker:
+    restart: unless-stopped
+    logging:
+      driver: local
+    image: learncard-api:cloud-01
+    pull_policy: never
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://learncard:${POSTGRES_PASSWORD:?missing_POSTGRES_PASSWORD}@postgres:5432/learncard
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      backend:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
+    command: ["celery", "-A", "app.tasks.celery_app", "worker", "-l", "info", "--pool=solo"]
+
+  frontend:
+    restart: unless-stopped
+    logging:
+      driver: local
+    image: nginx:stable-alpine
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5173:80"
+
+volumes:
+  pgdata:
+  redisdata:
+  uploads:
