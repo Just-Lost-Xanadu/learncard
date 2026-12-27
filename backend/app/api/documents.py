@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -27,6 +27,7 @@ ALLOWED_MODES = {"exam", "defense", "understand", "glossary", "template", "impor
 
 @router.get("/documents", response_model=list[DocumentOut])
 def list_documents(
+    response: Response,
     q: str = Query("", max_length=255),
     state: str = Query("", pattern="^(done|active|failed|cancelled)?$"),
     deck_id: int | None = Query(None, ge=0),
@@ -45,12 +46,14 @@ def list_documents(
         query = query.filter(Document.status == state)
     if deck_id is not None:
         query = query.filter(Document.deck_id == (deck_id or None))
-    return (
+    rows = (
         query.order_by(Document.created_at.desc(), Document.id.desc())
         .offset((page - 1) * size)
-        .limit(size)
+        .limit(size + 1)
         .all()
     )
+    response.headers["X-Has-Next"] = "true" if len(rows) > size else "false"
+    return rows[:size]
 
 
 @router.post("/documents", response_model=UploadOut, status_code=201)
@@ -209,7 +212,7 @@ def _snapshot(document_id: int, user_id: int) -> dict:
             return {"stage": "done", "document_id": doc.id, "card_count": doc.card_count}
         if doc.status in ("failed", "cancelled"):
             return {"stage": doc.status, "message": doc.error_msg}
-        return {"stage": doc.status}
+        return {"stage": doc.status, "attempt": doc.attempt}
 
 
 @router.get("/documents/{document_id}/stream")
@@ -224,16 +227,18 @@ def stream_progress(
 
     async def event_gen():
         last = None
+        attempt = None
         for tick in range(600):
             # 缓存只提供中间进度。断线重连、缓存过期和最终结果以数据库为准。
-            progress = await asyncio.to_thread(get_progress, document_id) if tick else None
+            progress = await asyncio.to_thread(get_progress, document_id, attempt) if attempt is not None else None
             if not progress or progress["stage"] in ("done", "failed", "cancelled") or tick % 10 == 0:
                 state = await asyncio.to_thread(_snapshot, document_id, user_id)
                 if state["stage"] in ("done", "failed", "cancelled"):
                     event = "done" if state["stage"] == "done" else "error"
                     yield f"event: {event}\ndata: {json.dumps(state, ensure_ascii=False)}\n\n"
                     return
-                if not progress or state["stage"] != progress["stage"]:
+                attempt = state["attempt"]
+                if not progress or progress["attempt"] != attempt or state["stage"] != progress["stage"]:
                     progress = state
             if progress != last:
                 last = progress

@@ -12,11 +12,11 @@
 | GET | `/me` | 当前用户、游客状态、到期时间、模型可用性 model_enabled 与个人密钥状态 personal_key |
 | PUT | `/me/deepseek` | 登录后提交 api_key，验证可用模型后加密保存，返回更新后的用户信息，不返回密钥 |
 | DELETE | `/me/deepseek` | 删除个人密钥，返回更新后的用户信息 |
-| GET | `/documents` | 按文件名 q、状态 state（done、active、failed、cancelled）、分类 deck_id（0 为未分类）过滤，按创建时间倒序，page 从 1 开始，size 默认 20，最多 100 |
+| GET | `/documents` | 按文件名 q、状态 state（done、active、failed、cancelled）、分类 deck_id（0 为未分类）过滤，按创建时间倒序，page 从 1 开始，size 默认 20，最多 100。响应头 X-Has-Next 为 true 时还有下一页 |
 | POST | `/documents` | multipart 上传 file、mode 和可选 focus、deck_id、preview、card_limit，返回 document_id 与 task_id |
 | GET | `/documents/{id}` | 状态、字数、块数、卡片数和处理提示 |
 | DELETE | `/documents/{id}` | 删除资料及关联的卡片、复习记录与原文件 |
-| GET | `/documents/{id}/stream` | SSE 事件 progress、done、error，断开后可重新订阅 |
+| GET | `/documents/{id}/stream` | SSE 事件 progress、done、error，progress 携带当前批次 attempt，断开后可重新订阅 |
 | GET | `/documents/{id}/chunks` | 按 idx 排序的原文块，字符区间左闭右开 |
 | GET | `/documents/{id}/cards` | 可用 kind 筛选 qa 或 outline |
 | GET | `/documents/{id}/outline.md` | 结构条目导出为 Markdown 文本 |

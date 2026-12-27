@@ -72,7 +72,7 @@ export default function Documents({account, onAccount}: {account: Account; onAcc
     setLoading(true);
     async function load() {
       try {
-        const { data } = await client.get<DocumentItem[]>("/documents", {
+        const { data, headers } = await client.get<DocumentItem[]>("/documents", {
           params: { page, size: 20, state, deck_id: deck, q: query }, signal,
         });
         if (signal.aborted) return;
@@ -82,7 +82,7 @@ export default function Documents({account, onAccount}: {account: Account; onAcc
         }
         setFailed(false);
         setList(data);
-        setHasNext(data.length === 20);
+        setHasNext(headers["x-has-next"] === "true");
       } catch (error) {
         if (!signal.aborted) { setFailed(true); message.error(errMsg(error)); }
       } finally {
@@ -100,10 +100,14 @@ export default function Documents({account, onAccount}: {account: Account; onAcc
     const { signal } = controller;
     let retry: number | undefined;
     // 限制长连接数量，给上传、列表等请求留出连接。
-    for (const { id } of active.slice(0, 3)) {
+    for (const { id, attempt } of active.slice(0, 3)) {
       streamProgress(id, (event) => {
         if (signal.aborted) return;
-        setProgress((prev) => ({ ...prev, [id]: event }));
+        if (event.attempt !== undefined && event.attempt !== attempt) {
+          refresh();
+          return;
+        }
+        setProgress((prev) => ({ ...prev, [id]: { ...event, attempt } }));
         if (event.stage === "done" || event.stage === "failed" || event.stage === "cancelled") refresh();
       }, signal).catch(() => {
         if (!signal.aborted && !retry) retry = window.setTimeout(refresh, 3000);
@@ -228,7 +232,7 @@ export default function Documents({account, onAccount}: {account: Account; onAcc
             {filtered && <Button onClick={() => {setQuery(""); setDeck(undefined); setState(""); setPage(1);}}>清除筛选</Button>}
           </Empty> :
           list.map(doc => {
-            const event = progress[doc.id];
+            const event = progress[doc.id]?.attempt === doc.attempt ? progress[doc.id] : undefined;
             const stage = ["done", "failed", "cancelled"].includes(doc.status) ? doc.status : event?.stage ?? doc.status;
             const tag = STATUS_TAG[stage];
             const filename = doc.status === "done" ? <Link to={destination(doc)}>{doc.filename}</Link> : doc.filename;
@@ -247,7 +251,7 @@ export default function Documents({account, onAccount}: {account: Account; onAcc
               <div className="tools doc-actions">
                 {doc.status !== "done" && (["failed","cancelled"].includes(doc.status)
                   ? <Button type="link" size="small" onClick={() => change(() => client.post("/documents/" + doc.id + "/retry"), () => {
-                      setProgress(old => ({...old, [doc.id]:{stage:"pending"}})); setState(""); setPage(1);
+                      setState(""); setPage(1);
                     })}>重试</Button>
                   : <Popconfirm title="停止这次处理？正在执行的请求结束后生效。" onConfirm={() =>
                       change(() => client.post("/documents/" + doc.id + "/cancel"))}>

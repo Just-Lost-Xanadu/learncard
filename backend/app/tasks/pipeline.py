@@ -1,6 +1,6 @@
 """文档处理流水线：解析 → 分块 → 逐块生成 → 校验 → 落库。
 
-进度写 Redis（doc:{id}:progress），SSE 端点轮询它推给前端。
+进度写 Redis（doc:{id}:attempt:{attempt}:progress），SSE 端点轮询它推给前端。
 """
 
 from __future__ import annotations
@@ -29,23 +29,23 @@ from app.tasks.celery_app import celery_app
 logger = get_task_logger(__name__)
 rds = redis.Redis.from_url(settings.redis_url, decode_responses=True, socket_timeout=2, socket_connect_timeout=2)
 
-PROGRESS_KEY = "doc:{doc_id}:progress"
+PROGRESS_KEY = "doc:{doc_id}:attempt:{attempt}:progress"
 
 
-def set_progress(doc_id: int, stage: str, done: int = 0, total: int = 0) -> None:
+def set_progress(doc_id: int, attempt: int, stage: str, done: int = 0, total: int = 0) -> None:
     payload = json.dumps(
-        {"stage": stage, "done": done, "total": total, "ts": time.time()},
+        {"attempt": attempt, "stage": stage, "done": done, "total": total, "ts": time.time()},
         ensure_ascii=False,
     )
     try:
-        rds.set(PROGRESS_KEY.format(doc_id=doc_id), payload, ex=3600)
+        rds.set(PROGRESS_KEY.format(doc_id=doc_id, attempt=attempt), payload, ex=3600)
     except redis.RedisError:
         logger.warning("进度缓存写入失败 document=%s", doc_id)
 
 
-def get_progress(doc_id: int) -> dict | None:
+def get_progress(doc_id: int, attempt: int) -> dict | None:
     try:
-        raw = rds.get(PROGRESS_KEY.format(doc_id=doc_id))
+        raw = rds.get(PROGRESS_KEY.format(doc_id=doc_id, attempt=attempt))
     except redis.RedisError:
         return None
     return json.loads(raw) if raw else None
@@ -92,7 +92,7 @@ def process_document(self, document_id: int, attempt: int = 1) -> dict:
             doc.status = "done"
             doc.updated_at = datetime.now(timezone.utc)
             db.commit()
-            set_progress(doc.id, "done", doc.card_count, doc.card_count)
+            set_progress(doc.id, doc.attempt, "done", doc.card_count, doc.card_count)
             return {"ok": True, "card_count": doc.card_count}
         except Interrupted:
             db.rollback()
@@ -106,7 +106,7 @@ def process_document(self, document_id: int, attempt: int = 1) -> dict:
             ).update({"status": "failed", "error_msg": detail})
             db.commit()
             if changed:
-                set_progress(document_id, "failed")
+                set_progress(document_id, attempt, "failed")
             return {"ok": False, "error": detail}
 
 
@@ -118,7 +118,7 @@ def _run_pipeline(db, doc: Document) -> None:  # noqa: ANN001
     # ---- 1. 解析
     doc.status = "parsing"
     db.commit()
-    set_progress(doc.id, "parsing")
+    set_progress(doc.id, doc.attempt, "parsing")
 
     path = Path(doc.file_path)
     if not path.exists():
@@ -203,7 +203,7 @@ def _run_pipeline(db, doc: Document) -> None:  # noqa: ANN001
             except InvalidToken:
                 raise ProcessingError("请重新保存 DeepSeek 密钥后重试") from None
         db.commit()  # 等待外部服务时释放连接
-        set_progress(doc.id, "generating", i - 1, len(chunks))
+        set_progress(doc.id, doc.attempt, "generating", i - 1, len(chunks))
 
         if not c.content.strip():
             continue
@@ -262,4 +262,4 @@ def _run_pipeline(db, doc: Document) -> None:  # noqa: ANN001
     doc.char_count, doc.chunk_count = len(text), len(chunks)
     doc.card_count = created
     doc.error_msg = f"{failed_chunks} 个分块生成失败，结果不完整" if failed_chunks else None
-    set_progress(doc.id, "generating", len(chunks), len(chunks))
+    set_progress(doc.id, doc.attempt, "generating", len(chunks), len(chunks))

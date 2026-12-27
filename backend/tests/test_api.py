@@ -144,7 +144,7 @@ def worker(client, monkeypatch):
         pytest.skip("请将 REDIS_URL 和 TEST_REDIS_URL 指向同一个测试实例")
     queue = "test_" + uuid4().hex
     app = pipeline.celery_app
-    monkeypatch.setattr(pipeline, "PROGRESS_KEY", queue + ":{doc_id}")
+    monkeypatch.setattr(pipeline, "PROGRESS_KEY", queue + ":{doc_id}:{attempt}")
     monkeypatch.setattr(app.conf, "task_default_queue", queue)
     with start_worker(app, pool="solo", queues=[queue], perform_ping_check=False):
         yield
@@ -156,7 +156,7 @@ def test_background_processing(client, worker):
     assert task.get(timeout=10) == {"ok": True, "card_count": 1}
     task.forget()
     doc_id = response["document_id"]
-    assert pipeline.get_progress(doc_id)["stage"] == "done"
+    assert pipeline.get_progress(doc_id, 1)["stage"] == "done"
     assert client.get(f"/api/documents/{doc_id}").json()["card_count"] == 1
 
 
@@ -266,6 +266,21 @@ def test_material_import_queue(client, worker, monkeypatch):
     assert len(first) == len(second["cards"]) == 30
     assert second["due_total"] == total - 30
     assert not {c["id"] for c in first}.intersection(c["id"] for c in second["cards"])
+
+
+def test_full_last_page_has_no_next_page(client):
+    upload(client)
+    url = "/api/documents?size=1"
+    assert client.get(url).headers.get("x-has-next") == "false"
+    assert client.post("/api/documents", data={"mode": "exam"},
+                       files={"file": ("second.txt", "另一份资料")}).is_success
+    first = client.get(url)
+    second = client.get(url + "&page=2")
+    assert first.headers["x-has-next"] == "true"
+    assert second.headers["x-has-next"] == "false"
+    assert len(first.json()) == len(second.json()) == 1
+    assert first.json()[0]["id"] != second.json()[0]["id"]
+    assert client.get(url + "&q=second").headers["x-has-next"] == "false"
 
 
 def test_decks_search_and_position(client):
@@ -446,6 +461,39 @@ def test_preview_and_filtered_review(client):
         assert client.put(path + "/enrollment", json={**payload, "active": active}).is_success
         assert client.get(path + "/cards").json()[0]["next_review_at"] == due
         assert client.post("/api/review/submit", json=rating).status_code == 409
+
+
+def test_retry_ignores_previous_attempt_progress(client, monkeypatch):
+    cache = {}
+    monkeypatch.setattr(pipeline.rds, "set", lambda key, value, ex: cache.update({key: value}))
+    monkeypatch.setattr(pipeline.rds, "get", cache.get)
+    monkeypatch.setattr(pipeline.process_document, "delay", lambda *args: SimpleNamespace(id="queued"))
+    doc_id = upload(client).json()["document_id"]
+    base = f"/api/documents/{doc_id}"
+
+    def cancel_and_retry(*args):
+        assert client.post(base + "/cancel").is_success
+        assert client.post(base + "/retry").is_success
+        return [{"question": "什么是间隔复习？", "answer": "逐步延长两次复习之间的时间。"}]
+
+    monkeypatch.setattr(pipeline, "generate_cards", cancel_and_retry)
+    assert not pipeline.process_document.run(doc_id, 1)["ok"]
+    assert client.get(base).json()["status"] == "pending"
+    # 让第二次轮询仍在排队，第三次取消以正常结束测试流。
+    import asyncio
+    sleeps = []
+
+    async def advance(_):
+        sleeps.append(1)
+        if len(sleeps) == 2:
+            with pipeline.SessionLocal() as db:
+                db.get(pipeline.Document, doc_id).status = "cancelled"
+                db.commit()
+
+    monkeypatch.setattr(documents, "asyncio", SimpleNamespace(to_thread=asyncio.to_thread, sleep=advance))
+    stream = client.get(base + "/stream").text
+    assert "pending" in stream and "cancelled" in stream
+    assert "generating" not in stream
 
 
 def test_cancel_during_generation_and_retry(client, monkeypatch):

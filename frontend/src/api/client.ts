@@ -144,6 +144,7 @@ export function errMsg(error: unknown): string {
 
 // ---------------------------------------------------------------- SSE
 export interface ProgressEvent {
+  attempt?: number;
   stage: "pending" | "parsing" | "generating" | "done" | "failed" | "cancelled";
   done?: number;
   total?: number;
